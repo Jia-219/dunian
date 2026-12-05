@@ -6195,41 +6195,6 @@ try { if (navigator && navigator.storage && typeof navigator.storage.persist ===
   vertical-align: super;
   margin-right: 1px;
 }
-/* 红包详情里的表情包大图 */
-.rp-detail-sticker-img {
-  max-width: 62%;
-  max-height: 190px;
-  border-radius: 12px;
-  object-fit: contain;
-  display: inline-block;
-}
-/* 阅读页左右翻页按钮（电脑端鼠标也能翻） */
-.read-flip-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 56px;
-  border: none;
-  border-radius: 8px;
-  background: rgba(0,0,0,0.10);
-  color: #6b7280;
-  font-size: 22px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 20;
-  padding: 0;
-  opacity: 0.5;
-  transition: opacity .15s ease, background .15s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.read-flip-btn:hover { opacity: 1; background: rgba(0,0,0,0.18); }
-.read-flip-btn.left { left: 4px; }
-.read-flip-btn.right { right: 4px; }
-
 .redpacket-card-bless {
   font-size: 12px;
   color: rgba(255,255,255,0.8);
@@ -20944,7 +20909,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
               <label class="switch" style="margin:0;"><input type="checkbox" id="gy-set-dim"><span class="slider"></span></label>
             </div>
             <button type="button" onclick="gyOpenColor()" style="width:100%;margin-top:6px;padding:10px 0;border-radius:12px;border:1px solid rgba(167,139,250,0.4);background:transparent;color:var(--text-secondary);font-size:13px;cursor:pointer;">🎨 管理各角色灵韵光色</button>
-            <p style="margin:10px 0 0;font-size:11px;line-height:1.6;color:var(--text-muted);">免责声明：本功能为虚拟陪伴娱乐效果，所有感应画面与提示均为程序模拟，不代表任何真实人物的实际位置或状态；摄像头画面仅在本机本地实时处理，不会上传、存储或用于人脸识别。请在获得周围他人知情同意的环境中使用。</p>
           </div>
         </div>
       </div>
@@ -20996,20 +20960,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
               <label>引用回复</label>
               <label class="switch" style="margin:0;"><input type="checkbox" id="rolegroup-quote-enabled" onchange="v142SaveSocialToggles()"><span class="slider"></span></label>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="settings-card" style="margin-top:10px;">
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div style="display:flex;align-items:center;width:100%;">
-            <div class="settings-icon">🧧</div>
-            <div class="settings-text"><h4>红包塞表情</h4><p>角色发红包时有几率顺手贴一张表情包，你发红包也可以自己挑</p></div>
-          </div>
-          <div class="freq-row" style="margin-top:10px;">
-            <label>出现概率</label>
-            <input type="number" id="rp-sticker-chance" min="0" max="100" onchange="dnRpStickerChanceChange(this)">
-            <span>%</span>
           </div>
         </div>
       </div>
@@ -22951,6 +22901,16 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
       </div>
 
       <div class="freq-section">
+        <div class="freq-section-title">🔁 复述概率</div>
+        <div class="freq-row">
+          <label>复述我的话</label>
+          <input type="number" id="dn-echo-pct" value="20" min="0" max="100">
+          <span>%</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">独立概率，不占下面 13 项的份额。命中就从你这句话里挑一小段，单独发一条（像"兄弟？""好帅……"），然后才是正常回复。只在字卡模式。</p>
+      </div>
+
+      <div class="freq-section">
         <div class="freq-section-title">🎵 主动推歌概率</div>
         <div class="freq-row">
           <label>推歌概率</label>
@@ -23784,27 +23744,9 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
         <label class="form-label">红包备注（可选）</label>
         <input type="text" class="form-input" id="rp-bless" placeholder="留空则随机选一句~" value="">
       </div>
-      <!-- 红包塞表情（可选） -->
-      <div class="form-group">
-        <label class="form-label">塞个表情（可选）</label>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <div id="rp-sticker-preview" onclick="openRpStickerPicker()" style="width:52px;height:52px;border-radius:10px;border:1.5px dashed #e5e7eb;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;flex-shrink:0;"></div>
-          <div id="rp-sticker-tip" style="flex:1;font-size:11.5px;color:#999;line-height:1.5;">点方框，从 TA 的表情库里挑一个塞进红包</div>
-        </div>
-      </div>
       <button class="btn btn-primary" onclick="sendRedPacket()" style="background:linear-gradient(135deg,#e84843,#d4372e);">🧧 发送红包</button>
     </div>
   </div>
-  <!-- ========== 红包塞表情：选择器 ========== -->
-  <div class="modal-overlay" id="rp-sticker-picker-modal">
-    <div class="modal">
-      <div class="modal-close" onclick="closeModal('rp-sticker-picker-modal')">✕</div>
-      <div class="modal-title">挑一个表情</div>
-      <div id="rp-sticker-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:50vh;overflow-y:auto;"></div>
-      <button class="btn" onclick="clearRpSticker()" style="margin-top:12px;width:100%;">不塞了</button>
-    </div>
-  </div>
-
   <!-- ========== 转账详情弹窗 ========== -->
   <div class="modal-overlay transfer-detail-modal" id="transfer-detail-modal">
     <div class="modal">
@@ -23855,7 +23797,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
         <button class="btn" onclick="acceptRedPacket()" id="rp-btn-accept" style="flex:1;background:linear-gradient(135deg,#e84843,#d4372e);color:white;font-size:15px;padding:12px;border-radius:10px;border:none;cursor:pointer;">领取红包</button>
         <button class="btn" onclick="returnRedPacket()" id="rp-btn-return" style="flex:1;background:rgba(0,0,0,0.06);color:#666;font-size:15px;padding:12px;border-radius:10px;border:none;cursor:pointer;">退还</button>
       </div>
-      <div id="rp-detail-sticker" style="display:none;padding:2px 16px 16px;text-align:center;"></div>
       <!-- 领取记录 -->
       <div class="rp-claim-records" id="rp-claim-records">
         <div class="rp-claim-title" id="rp-claim-title">领取记录</div>
@@ -24044,13 +23985,14 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
           <span>AI 主动发语音</span>
         </label>
         <div id="tts-ai-voice-freq-wrap" style="margin-top:8px;margin-left:26px;">
-          <label class="form-label" style="font-size:12px;">发语音频率</label>
-          <select id="tts-ai-voice-freq" class="form-input" style="font-size:12px;padding:6px 8px;">
-            <option value="always">总是</option>
-            <option value="frequent">经常</option>
-            <option value="occasional" selected>偶尔</option>
-            <option value="rare">很少</option>
-          </select>
+          <label class="form-label" style="font-size:12px;display:flex;justify-content:space-between;">
+            <span>发语音频率</span><b id="tts-ai-voice-pct-val">25%</b>
+          </label>
+          <input type="range" id="tts-ai-voice-pct" min="1" max="100" step="1" value="25"
+                 style="width:100%;" oninput="(function(v){var e=document.getElementById('tts-ai-voice-pct-val');if(e)e.textContent=v+'%';})(this.value)">
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.5;">
+            1% = 几乎全用文字；100% = TA 想发就发；中间按百分比抽。<b>这个是硬门槛</b>，AI 写了语音标记也会按比例降级成文字。字卡模式下即使没有标记，也会按这个比例把回复朗读成语音。
+          </div>
         </div>
         <button class="btn btn-secondary tts-test-btn" onclick="ttsTestPlay()">🔊 试听</button>
         <p style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;">🔒 API Key 仅保存在本地浏览器中</p>
@@ -24927,8 +24869,7 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
       </div>
       <div class="form-group">
         <label class="form-label">歌曲/歌单链接</label>
-        <input type="text" class="form-input" id="listen-url" placeholder="粘贴音乐链接">
-        <p style="margin:6px 2px 0;font-size:11px;line-height:1.6;color:var(--text-muted);">请粘贴你有权分享的音乐链接，链接内容由分享者负责</p>
+        <input type="text" class="form-input" id="listen-url" placeholder="粘贴网易云/QQ音乐链接...">
       </div>
       <div class="form-group">
         <label class="form-label">想说的话（可选）</label>
@@ -24955,12 +24896,11 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
         </div>
       </div>
       
-      <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="btn btn-ghost" onclick="document.getElementById('read-file-input').click()" style="flex:1;font-size:12px;">📁 上传TXT</button>
         <button class="btn btn-ghost" onclick="openReadClipboardModal()" style="flex:1;font-size:12px;">📋 粘贴导入</button>
         <input type="file" id="read-file-input" accept=".txt" style="display:none;" onchange="handleNovelUpload(event)">
       </div>
-      <p style="margin:0;font-size:11px;line-height:1.6;color:var(--text-muted);">请仅导入你拥有版权或已获授权的文本，内容仅限本机个人阅读使用，请勿传播侵权文件</p>
       
 
     </div>
@@ -25483,8 +25423,7 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
       </div>
       <div class="form-group">
         <label class="form-label">视频链接</label>
-        <input type="text" class="form-input" id="watch-url" placeholder="粘贴视频链接">
-        <p style="margin:6px 2px 0;font-size:11px;line-height:1.6;color:var(--text-muted);">请粘贴你有权分享的视频链接，链接内容由分享者负责</p>
+        <input type="text" class="form-input" id="watch-url" placeholder="直接粘贴B站分享链接/嵌入代码/YouTube链接都行">
       </div>
       <div class="form-group">
         <label class="form-label">想说的话（可选）</label>
@@ -25979,7 +25918,7 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
       
       <div class="cinema-input-group">
         <label class="cinema-input-label">视频链接</label>
-        <input type="text" class="cinema-input" id="cinema-video-url" placeholder="粘贴视频链接">
+        <input type="text" class="cinema-input" id="cinema-video-url" placeholder="直接粘贴B站分享链接/嵌入代码/YouTube链接都行">
       </div>
       
       <div class="cinema-input-group">
@@ -26186,8 +26125,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
         <p style="color:var(--text-tertiary);font-size:12px;text-align:center;margin-top:20px;">— 本章完 —</p>
       </div>
         </div>
-        <button class="read-flip-btn left" onclick="doReadFlip(-1)" aria-label="上一页">‹</button>
-        <button class="read-flip-btn right" onclick="doReadFlip(1)" aria-label="下一页">›</button>
         <div class="read-page-indicator" id="read-page-indicator"></div>
       </div>
       
@@ -26373,6 +26310,7 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
           <button class="music-folder-icon-btn" onclick="toggleFolderMenu()" title="歌单管理">📁</button>
           <button class="music-folder-icon-btn" id="lib-search-btn" onclick="toggleLibrarySearch()" title="搜索">🔍</button>
           <button class="music-folder-icon-btn" onclick="openLinkImportModal()" title="添加歌曲">➕</button>
+          <button class="music-folder-icon-btn" onclick="openNeteaseSearchModal()" title="在线搜索" style="display:none !important;font-size:11px;width:auto;padding:4px 8px;">在线</button>
         </div>
       </div>
       
@@ -26561,6 +26499,23 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
       <div style="display:flex;gap:12px;justify-content:flex-end;">
         <button onclick="closeLinkImportModal()" style="padding:10px 24px;border-radius:10px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#c4b5fd;cursor:pointer;font-size:14px;">取消</button>
         <button onclick="confirmLinkImport()" style="padding:10px 24px;border-radius:10px;border:none;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;cursor:pointer;font-size:14px;font-weight:500;">添加播放</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 网易云在线搜索弹窗 -->
+  <div id="netease-search-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10001;justify-content:center;align-items:center;">
+    <div style="background:#1a102e;border-radius:16px;padding:20px;width:calc(100% - 40px);max-width:400px;max-height:80vh;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:17px;color:#e2d9f3;font-weight:500;">在线搜索</h3>
+        <div onclick="closeNeteaseSearchModal()" style="color:#7c6aa8;cursor:pointer;padding:4px 8px;font-size:18px;">&times;</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" id="netease-search-input" placeholder="输入歌名或歌手..." style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(167,139,250,0.25);background:rgba(255,255,255,0.08);color:#e0d7f5;font-size:14px;outline:none;" onkeydown="if(event.key==='Enter')doNeteaseSearch()">
+        <button onclick="doNeteaseSearch()" style="padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;cursor:pointer;font-size:14px;white-space:nowrap;">搜索</button>
+      </div>
+      <div id="netease-search-results" style="flex:1;overflow-y:auto;min-height:120px;">
+        <div style="color:rgba(255,255,255,0.35);text-align:center;padding:30px 0;font-size:13px;">输入关键词搜索网易云音乐</div>
       </div>
     </div>
   </div>
@@ -32991,6 +32946,23 @@ function clearAudioDB() {
 // 播放音频（全局单例）
 let _currentVoiceAudio = null;
 let _currentVoiceEl = null;
+function sniffAudioMime(data){
+  /* 按文件头判真实音频类型。iOS(WKWebView) 严格按 Blob 的 MIME 解码，类型给错就直接播不出来；
+     安卓 WebView 会自己嗅探文件头，所以看不出来。 */
+  try{
+    var n = data && (data.length || 0);
+    if(!n) return 'audio/mpeg';
+    if(n>12 && data[0]===0x52&&data[1]===0x49&&data[2]===0x46&&data[3]===0x46) return 'audio/wav';
+    if(n>3 && data[0]===0x49&&data[1]===0x44&&data[2]===0x33) return 'audio/mpeg';
+    if(n>1 && data[0]===0xFF && (data[1]&0xE0)===0xE0) return 'audio/mpeg';
+    if(n>3 && data[0]===0x4F&&data[1]===0x67&&data[2]===0x67&&data[3]===0x53) return 'audio/ogg';
+    if(n>3 && data[0]===0x1A&&data[1]===0x45&&data[2]===0xDF&&data[3]===0xA3) return 'audio/webm';
+    if(n>8 && data[4]===0x66&&data[5]===0x74&&data[6]===0x79&&data[7]===0x70) return 'audio/mp4';
+    if(n>4 && data[0]===0x66&&data[1]===0x4C&&data[2]===0x61&&data[3]===0x43) return 'audio/flac';
+  }catch(e){}
+  return 'audio/mpeg';
+}
+
 function playVoiceMessage(audioId, voiceEl, msgIndex) {
   // 停止当前播放
   if (_currentVoiceAudio) {
@@ -33005,7 +32977,7 @@ function playVoiceMessage(audioId, voiceEl, msgIndex) {
   }
   getAudioFromDB(audioId).then(function(data) {
     if (!data) { showToast('音频数据不存在'); return; }
-    var blob = new Blob([data], { type: 'audio/webm' });
+    var blob = new Blob([data], { type: sniffAudioMime(data) });
     var url = URL.createObjectURL(blob);
     var audio = new Audio(url);
     _currentVoiceAudio = audio;
@@ -33089,7 +33061,7 @@ function playMomentVoice(momentId, el) {
   
   getAudioFromDB(audioId).then(function(data) {
     if (!data) { showToast('音频数据不存在'); return; }
-    var blob = new Blob([data], { type: 'audio/webm' });
+    var blob = new Blob([data], { type: sniffAudioMime(data) });
     var url = URL.createObjectURL(blob);
     var audio = new Audio(url);
     _momentVoiceAudio = audio;
@@ -33292,7 +33264,7 @@ function editAudioCardText(cardId) {
 function playAudioCard(audioId) {
   getAudioFromDB(audioId).then(function(data) {
     if (!data) { showToast('音频数据不存在'); return; }
-    var blob = new Blob([data], { type: 'audio/mpeg' });
+    var blob = new Blob([data], { type: sniffAudioMime(data) });
     var url = URL.createObjectURL(blob);
     var audio = new Audio(url);
     if (_currentVoiceAudio) { _currentVoiceAudio.pause(); _currentVoiceAudio = null; }
@@ -33799,13 +33771,15 @@ let state = {
     mmModel: 'speech-2.8-turbo',
     mmSpeed: 1.0,
     aiVoiceMode: true,
-    aiVoiceFreq: 'occasional'
+    aiVoiceFreq: 'occasional',
+    aiVoicePct: 25
   },
   pendingGroupReplies: [], // 待执行的群聊回复 [{chatId, roleId, fireTime}]
   audioCards: [], // 音频字卡 [{id, name, duration, audioId, text, roleId}]
   gameHistory: [], // 游戏战绩 [{id, type, roleId, roleName, result, time, moves}]
   _audioWeight: 10,        // 音频权重（每条音频相当于N张文字卡）
   _audioMinChance: 0.10,   // 音频保底概率（默认10%）
+  _dnEchoPct: 0.20,        // 复述概率（独立，默认20%，只字卡模式）
   _songPushChance: 0.05,   // 主动推歌概率（默认5%）
   _momentInteractChance: 0.80, // 朋友圈互动概率（默认80%）
   questionnaires: [], // 问卷列表
@@ -36528,6 +36502,7 @@ function loadData() {
       if (state.ttsConfig.faSpeed === undefined) state.ttsConfig.faSpeed = 1.0;
       if (state.ttsConfig.aiVoiceMode === undefined) state.ttsConfig.aiVoiceMode = true;
       if (state.ttsConfig.aiVoiceFreq === undefined) state.ttsConfig.aiVoiceFreq = 'occasional';
+      if (state.ttsConfig.aiVoicePct === undefined) state.ttsConfig.aiVoicePct = 25;
 
       // 兼容旧数据：确保emojiList存在
       if (!state.emojiList) {
@@ -36537,6 +36512,7 @@ function loadData() {
       // 兼容旧数据：确保音频字卡概率设置存在
       if (state._audioWeight === undefined) state._audioWeight = 10;
       if (state._audioMinChance === undefined) state._audioMinChance = 0.10;
+      if (state._dnEchoPct === undefined) state._dnEchoPct = 0.20;
       if (state._songPushChance === undefined) state._songPushChance = 0.05;
       if (state._momentInteractChance === undefined) state._momentInteractChance = 0.80;
 
@@ -36999,6 +36975,7 @@ async function initDataAsync() {
       if (state.ttsConfig.faSpeed === undefined) state.ttsConfig.faSpeed = 1.0;
       if (state.ttsConfig.aiVoiceMode === undefined) state.ttsConfig.aiVoiceMode = true;
       if (state.ttsConfig.aiVoiceFreq === undefined) state.ttsConfig.aiVoiceFreq = 'occasional';
+      if (state.ttsConfig.aiVoicePct === undefined) state.ttsConfig.aiVoicePct = 25;
       
       // 如果是从 localStorage 迁移的，立即写入 IndexedDB
       if (migratedFromLS) {
@@ -42525,6 +42502,101 @@ function buildUserQuote(chat) {
   return { name: '我', content: c, msgIndex: pick.index };
 }
 
+/* ===== 语音前缀统一解析 + 频率闸门（同步自用版） =====
+   历史坑：提示词要求【语音】，但模型时常自由发挥成 【语音：正文】 / [语音]正文，老的正则只认第一种，
+   其余原样漏进正文，就显示成"【语音：文字】"。这里统一吃所有变体。 */
+function dnVoicePrefix(s) {
+  var t = String(s == null ? '' : s).replace(/^[\s\uFEFF\u200B]+/, '');
+  var m;
+  m = t.match(/^【\s*语音\s*[：:]\s*([\s\S]*?)】\s*/);
+  if (m) return { hit: true, text: (m[1] || '').trim() };
+  m = t.match(/^【\s*语音\s*】\s*([\s\S]*)$/);
+  if (m) return { hit: true, text: (m[1] || '').trim() };
+  m = t.match(/^[\[［]\s*语音\s*[：:]\s*([\s\S]*?)[\]］]\s*/);
+  if (m) return { hit: true, text: (m[1] || '').trim() };
+  m = t.match(/^[\[［]\s*语音\s*[\]］]\s*([\s\S]*)$/);
+  if (m) return { hit: true, text: (m[1] || '').trim() };
+  m = t.match(/^[（(]\s*语音\s*[)）]\s*([\s\S]*)$/);
+  if (m) return { hit: true, text: (m[1] || '').trim() };
+  return { hit: false, text: t };
+}
+
+/* 发语音频率：1~100（数字存 aiVoicePct；老的四档字符串做兼容迁移） */
+function dnVoicePct() {
+  try {
+    var tc = (typeof state !== 'undefined' && state && state.ttsConfig) ? state.ttsConfig : null;
+    if (!tc) return 25;
+    if (tc.aiVoicePct !== undefined && tc.aiVoicePct !== null) {
+      var v = Math.round(Number(tc.aiVoicePct));
+      return v >= 0 ? Math.min(100, v) : 25;
+    }
+    var legacy = { always: 90, frequent: 50, occasional: 25, rare: 10 }[tc.aiVoiceFreq];
+    return legacy === undefined ? 25 : legacy;
+  } catch (e) { return 25; }
+}
+/* 硬闸门：0% 一律转文字，100% 一律照发，中间按概率 */
+function dnVoiceAllowed() {
+  var p = dnVoicePct();
+  if (p <= 0) return false;
+  if (p >= 100) return true;
+  return Math.random() * 100 < p;
+}
+
+/* ===== 复述（同步自用版）：从用户这句话里挑一小段单独发一条，然后才是正常回复 =====
+   独立概率，不占 13 项轮盘；只在字卡模式。 */
+function _dnEchoPctVal(){
+  var p = Number(state && state._dnEchoPct);
+  if(isNaN(p)) p = 0.20;
+  return Math.max(0, Math.min(1, p));
+}
+function _dnEchoFragment(text){
+  var t = String(text || '').trim();
+  if(!t) return '';
+  var SPLIT = /[。！？!?，,、；;…\n\r\s]+|[你我他她它们]+|[的了着过就都也还又才很太真超挺在是有个把被给让不没和跟向从对说想要得]+|[吗呀吧呢哦啦嘛哈]+/;
+  var cands = t.split(SPLIT).map(function(x){ return (x || '').trim(); }).filter(function(x){ return x.length >= 2 && x.length <= 4; });
+  cands = cands.map(function(x){
+    var y = x.replace(/[来去走看说想做个的]+$/, '');
+    return y.length >= 2 ? y : x;
+  });
+  if(!cands.length){
+    var alt = t.split(SPLIT).map(function(x){ return (x || '').trim(); }).filter(function(x){ return x.length >= 2; });
+    if(alt.length) cands = [alt[0].slice(0, 3)];
+  }
+  if(!cands.length) return '';
+  return cands[Math.floor(Math.random() * cands.length)];
+}
+function _dnEchoLine(frag){
+  var forms = [ frag + '？', frag + '……', frag + '，嗯？', '你说' + frag + '？', '……' + frag,
+                '嗯？' + frag, frag + '，是吗' ];
+  return forms[Math.floor(Math.random() * forms.length)];
+}
+async function _dnEchoMaybe(roleId, chatId){
+  var p = _dnEchoPctVal();
+  if(p <= 0) return false;
+  if(Math.random() >= p) return false;
+  var chat = state.chats[chatId]; if(!chat || !chat.messages) return false;
+  var txt = '';
+  for(var i = chat.messages.length - 1; i >= 0; i--){
+    var m = chat.messages[i];
+    if(m && m.from === 'me' && m.type === 'text' && m.content){ txt = String(m.content); break; }
+  }
+  if(!txt || txt.length > 60) return false;
+  var frag = _dnEchoFragment(txt);
+  if(!frag) return false;
+  var role = state.roles[roleId]; if(!role) return false;
+  var last = role._echoLast || {};
+  if(last.w === frag && (Date.now() - (last.ts || 0)) < 600000) return false;
+  role._echoLast = { w: frag, ts: Date.now() };
+  var msg = { id:'msg_' + Date.now() + '_echo', from:roleId, fromRoleId:roleId, type:'text', content:_dnEchoLine(frag), time:Date.now() };
+  chat.messages.push(msg);
+  chat.lastMessageTime = Date.now();
+  try{ saveMsgToDB(chatId, msg).catch(function(){}); }catch(e){}
+  try{ saveData(); }catch(e){}
+  if(state.currentChatId === chatId){ try{ _renderedMsgCount = 0; renderChatMessages(); }catch(e){} }
+  try{ await new Promise(function(r){ setTimeout(r, 900); }); }catch(e){}
+  return true;
+}
+
 function scheduleReply(roleId, immediate) {
   const role = state.roles[roleId];
   if (!role) return;
@@ -42591,6 +42663,9 @@ function scheduleReply(roleId, immediate) {
     }
 
     
+    /* 复述：先看看要不要复述一句（独立概率，只字卡模式，不占 13 项轮盘） */
+    if (!isAIMode) { try { await _dnEchoMaybe(roleId, chatId); } catch (e) { console.warn('[复述] 失败', e); } }
+
     // 决定分条数量
     const msgCountRand = Math.random();
     let msgCount = 1;
@@ -42697,13 +42772,25 @@ function scheduleReply(roleId, immediate) {
         
         saveData(); // 收到回复立即保存+备份，防数据回退
         
-        // 5.2: AI 智能语音 — 检测【语音】标记（移到 currentChatId 判断之外，确保所有聊天都能处理）
-        if (isAIMode && msgType === 'text' && replyItem.content) {
+        // 5.2: code191 字卡模式也转真 mp3 语音（去掉 isAIMode 限制）
+        if (msgType === 'text' && replyItem.content) {
           var _vc = String(replyItem.content);
-          var _voiceMatch = _vc.match(/^[\s\uFEFF\u200B]*【语音】\s*/);
-          if (_voiceMatch) {
-            var _voiceText = _vc.replace(/^[\s\uFEFF\u200B]*【语音】\s*/, '').trim();
-            if (_voiceText) {
+          var _vp = dnVoicePrefix(_vc);
+          var _doVoice;
+          if (_vp.hit) {
+            /* 有【语音】标记：按百分比兑现。100% 一定发，0% 一定不发 */
+            _doVoice = dnVoiceAllowed();
+            if (!_doVoice) { try { replyItem.content = _vp.text; msgObj.content = _vp.text; } catch(e) {} }
+          } else {
+            /* 没标记：字卡模式按频率主动朗读（字卡本来就不带标记）；AI 模式只有 100% 才一律发 */
+            var _canAuto = (!isAIMode) || (dnVoicePct() >= 100);
+            _doVoice = _canAuto && dnVoiceAllowed();
+            if (_doVoice) _vp = { hit: true, text: _vc };
+          }
+          var _voiceMatch = _vp.hit && _doVoice;
+          var _voiceText = _vp.text;
+          if (_voiceMatch && _voiceText) {
+            {
               if (_ttsCheckAnyTTSKey(roleId)) {
                 // 角色开了专属语音，立即转为语音条（显示"生成中…"），异步生成
                 msgObj.type = 'voice';
@@ -43574,13 +43661,12 @@ async function generateAIReply(role, chatId, maxMsgCount) {
   var _ttsAiEnabled = state.ttsConfig && state.ttsConfig.aiVoiceMode !== false;
   var _ttsHasKey = _ttsAiEnabled && _ttsCheckAnyTTSKey(role.id);
   if (_ttsHasKey) {
-    var _freqMap = {
-      always: '几乎每条消息都发语音（除了极短的回应）',
-      frequent: '经常发语音，约一半消息用语音',
-      occasional: '偶尔发语音，只有情绪强烈或非常想说话时才用',
-      rare: '很少发语音，只在特别重要或情感强烈时才用'
-    };
-    var _freqDesc = _freqMap[state.ttsConfig.aiVoiceFreq] || _freqMap.occasional;
+    var _pctNow = dnVoicePct();
+    var _freqDesc = _pctNow <= 0 ? '这一次不要发任何语音，全部用文字回复'
+      : (_pctNow <= 10 ? '很少发语音，只在特别重要或情感强烈时才用'
+      : (_pctNow <= 35 ? '偶尔发语音，只有情绪强烈或非常想说话时才用'
+      : (_pctNow <= 60 ? '经常发语音，大约一半消息用语音'
+      : '几乎每条消息都发语音（除非是极短的回应）')));
     systemPrompt += '\n【语音消息功能】\n';
     systemPrompt += '你可以发送语音消息。当你觉得某句话用语音表达更自然、更有情感时，在该条消息开头加上【语音】标记（注意是中文方括号），系统会自动将其转为语音条。\n';
     systemPrompt += '发语音的频率：' + _freqDesc + '。\n';
@@ -44086,7 +44172,7 @@ ${chat.ownerRoleId ? `【群关系·硬性要求】\n这是角色们自己建的
 7. 必须输出纯 JSON 数组格式，不要包含 Markdown 代码块。
 ${_ttsCheckAnyTTSKey(msg && (msg.fromRoleId || msg.from)) && state.ttsConfig.aiVoiceMode !== false ? `
 8. 你可以发送语音消息。当某句话用语音表达更自然时，在 content 开头加上【语音】标记（中文方括号），系统会自动转为语音条。
-   发语音频率：${({always:'几乎每条都发语音',frequent:'约一半消息用语音',occasional:'偶尔发，情绪强烈时才用',rare:'很少发，只在特别重要时用'})[state.ttsConfig.aiVoiceFreq]||'偶尔发，情绪强烈时才用'}。
+   发语音频率：${(function(){var p=dnVoicePct();return p<=0?'这一次不要发任何语音':(p<=10?'很少发语音':(p<=35?'偶尔发语音，情绪强烈时才用':(p<=60?'约一半消息用语音':'几乎每条都发语音')));})()}。
    简短回应（嗯、哦、好）不要加，每条独立判断，【语音】标记后直接写内容不要空格。
    语音内容要像真人说话：短句、口语化、语气词自然。可在文字中间插入方括号情绪标记：[laughing]笑、[sighing]叹气、[whispering]耳语、[chuckling]轻笑、[angry]生气、[sad]难过、[excited]兴奋、[surprised]惊讶、[sobbing]抽泣、[panting]喘气、[soft]轻柔、[long pause]长停顿、[short pause]短停顿。例如"我也想你[sighing]""[laughing]你怎么这么可爱"。每段最多1-2个标记。` : ''}
 
@@ -44240,9 +44326,10 @@ ${DN_REALISM_CORE}`;
       // 5.2: 群聊 AI 语音标记处理，发送者开了专属语音才生成语音
       (function(_msgObj, _senderId, _content) {
         var _gvc = String(_content || '');
-        var _gvm = _gvc.match(/^[\s\uFEFF\u200B]*【语音】\s*/);
-        if (_gvm) {
-          var _gvt = _gvc.replace(/^[\s\uFEFF\u200B]*【语音】\s*/, '').trim();
+        var _gvp = dnVoicePrefix(_gvc);
+        if (_gvp.hit && !dnVoiceAllowed()) { _gvp = { hit: false, text: _gvp.text }; try { _msgObj.content = _gvp.text; } catch(e) {} }
+        if (_gvp.hit) {
+          var _gvt = _gvp.text;
           if (_gvt) {
             if (_ttsCheckAnyTTSKey(_senderId)) {
               _msgObj.type = 'voice';
@@ -45595,6 +45682,12 @@ function scheduleNextPush(roleId) {
   function preGenerate(role) {
     try {
       var c = generateReply(role);
+      /* 字卡模式：语音卡也要能走主动消息。原逻辑只认字符串，语音对象被 String() 成 "[object Object]"，
+         最后落到兜底表情，等于「主动发语音」永远不生效 */
+      if (c && typeof c === 'object' && c._voice) {
+        var _vAid = c.audioId || c.id;
+        if (_vAid) return { _voice: true, audioId: _vAid, duration: c.duration || 0, text: c.text || '' };
+      }
       if (typeof c === 'string' && c && c.indexOf('data:image') !== 0) {
         if (window.mxMaybeSpell) {
           try {
@@ -45627,11 +45720,12 @@ function scheduleNextPush(roleId) {
       var preMap = {}, count = 0, MAX = 80;
       while (t < horizon && count < MAX) {
         var content = preGenerate(role);
-        if (!content || !String(content).trim()) { t += nextInterval(role); count++; continue; } // v13.1.1: 空文案不注册
+        var _isV = !!(content && typeof content === 'object' && content._voice);
+        if (!content || (!_isV && !String(content).trim())) { t += nextInterval(role); count++; continue; } // v13.1.1: 空文案不注册
         preMap[t] = content;
         var tag = 'private_' + roleId + '_' + t;
         try {
-          window.AndroidApp.scheduleNotification(role.name || '渡念', content, tag, t);
+          window.AndroidApp.scheduleNotification(role.name || '渡念', _isV ? '[语音]' : content, tag, t);
         } catch(sex) {
           try{ window.dlog('原生异常','【13.4.8】scheduleNotification调用抛异常: '+String(sex && (sex.message||sex)||sex)); }catch(_){}
           throw sex;
@@ -45784,12 +45878,17 @@ function scheduleNextPush(roleId) {
   function getArchive(){
     try{ var a=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'{}'); return (a&&typeof a==='object')?a:{}; }catch(e){ return {}; }
   }
-  function putArchive(roleId,t,text){
+  function putArchive(roleId,t,content){
     try{
-      if(!roleId||!(t>0)||typeof text!=='string'||!text) return;
+      if(!roleId||!(t>0)) return;
+      var rec=null;
+      if(content && typeof content==='object' && content._voice && content.audioId){
+        rec={t:t,voice:true,audioId:content.audioId,duration:content.duration||0,text:content.text||''};
+      } else if(typeof content==='string' && content){ rec={t:t,text:content}; }
+      if(!rec) return;
       var a=getArchive(); var arr=Array.isArray(a[roleId])?a[roleId]:[]; var found=false;
-      for(var i=0;i<arr.length;i++){ if(arr[i]&&arr[i].t===t){ arr[i].text=text; found=true; break; } }
-      if(!found) arr.push({t:t,text:text});
+      for(var i=0;i<arr.length;i++){ if(arr[i]&&arr[i].t===t){ arr[i]=rec; found=true; break; } }
+      if(!found) arr.push(rec);
       arr.sort(function(x,y){return x.t-y.t;});
       var now=Date.now();
       arr=arr.filter(function(r){return r&&r.t>now-ARCHIVE_TTL;});
@@ -45809,21 +45908,26 @@ function scheduleNextPush(roleId) {
           try{ if(hasNative()){ window.AndroidApp.scheduleNotification('','','private_'+rid+'_x',0);} }catch(e){} return; }
         var items=Array.isArray(a[rid])?a[rid]:[], keep=[];
         items.forEach(function(rec){
-          if(!rec||!(rec.t>0)||typeof rec.text!=='string'||!rec.text){ changed=true; return; }
+          if(!rec||!(rec.t>0)){ changed=true; return; }
+          var isV=!!rec.voice;
+          if(!isV && (typeof rec.text!=='string'||!rec.text)){ changed=true; return; }
+          if(!isV && !rec.text){ changed=true; return; }
           if(rec.t<now-ARCHIVE_TTL){ changed=true; return; }
           if(rec.t>now+60000){ keep.push(rec); return; }
           var tUse=Math.min(rec.t,now); // 13.4.12: 恢复真实发送时间
-          var dup=(chat.messages||[]).some(function(m){return m&&m.from===rid&&m.content===rec.text;});
+          var dup=(chat.messages||[]).some(function(m){return m&&m.from===rid&&(isV?(m.type==='voice'&&m.audioId===rec.audioId):m.content===rec.text);});
           if(dup){ changed=true; return; }
           var role=state.roles[rid];
-          var msg={id:'msg_arc_'+rec.t,from:rid,fromRoleId:rid,type:'text',content:rec.text,time:tUse};
+          var msg=isV
+            ? {id:'msg_arc_'+rec.t,from:rid,fromRoleId:rid,type:'voice',audioId:rec.audioId,duration:rec.duration||0,text:rec.text||'',time:tUse}
+            : {id:'msg_arc_'+rec.t,from:rid,fromRoleId:rid,type:'text',content:rec.text,time:tUse};
           try{ if(window.mxAttachMood) window.mxAttachMood(msg,role,cid); }catch(e){}
           chat.messages.push(msg);
           if(state.currentChatId!==cid) state.unread[cid]=(state.unread[cid]||0)+1;
           if(!chat.lastMessageTime||chat.lastMessageTime<tUse) chat.lastMessageTime=tUse;
           try{ saveMsgToDB(cid,msg); }catch(e){}
           changed=true;
-          _dlg('归档兜底','✔归档补录 "'+String(rec.text).slice(0,24)+'" 进 '+cid);
+          _dlg('归档兜底','✔归档补录 "'+(isV?'[语音]':String(rec.text).slice(0,24))+'" 进 '+cid);
           if(!latest||rec.t>latest.ts) latest={chatId:cid,ts:rec.t};
         });
         if(keep.length){ a[rid]=keep; if(keep.length!==items.length) changed=true; }
@@ -45872,20 +45976,29 @@ function scheduleNextPush(roleId) {
         var added = false;
         overdue.forEach(function(t) {
           var content = map[t];
-          if (typeof content !== 'string' || !content) { delete map[t]; return; }
+          var _isV2 = !!(content && typeof content === 'object' && content._voice);
+          if (!_isV2 && (typeof content !== 'string' || !content)) { delete map[t]; return; }
+          var _lbl = _isV2 ? '[语音]' : String(content).slice(0,24);
           var dup = (chat.messages || []).slice(-8).some(function(m){
-            return m && m.from === roleId && m.content === content;
+            return m && m.from === roleId && (_isV2 ? (m.type === 'voice' && m.audioId === content.audioId) : m.content === content);
           });
-          if (dup){ try{ window.dlog('回前台对账','判重跳过 "'+String(content).slice(0,24)+'"（最近8条已存在）'); }catch(e){} delete map[t]; return; }
-          var msgObj = {
-            id: 'msg_v13_' + t,
-            from: roleId, fromRoleId: roleId, type: 'text',
-            content: content, time: Math.min(t, Date.now()) // 13.4.12: 恢复真实发送时间(夜间几点发就排几点位置),未读红点提示;不强行沉底
-          };
-          // 与正常主动消息路径对齐：补库时同样挂情绪三级链
-          try { if (window.mxAttachMood) window.mxAttachMood(msgObj, role, chatId); } catch(e) {}
+          if (dup){ try{ window.dlog('回前台对账','判重跳过 "'+_lbl+'"（最近8条已存在）'); }catch(e){} delete map[t]; return; }
+          var msgObj = _isV2
+            ? {
+                id: 'msg_v13_' + t,
+                from: roleId, fromRoleId: roleId, type: 'voice',
+                audioId: content.audioId, duration: content.duration || 0, text: content.text || '',
+                time: Math.min(t, Date.now())
+              }
+            : {
+                id: 'msg_v13_' + t,
+                from: roleId, fromRoleId: roleId, type: 'text',
+                content: content, time: Math.min(t, Date.now()) // 13.4.12: 恢复真实发送时间(夜间几点发就排几点位置),未读红点提示;不强行沉底
+              };
+          // 与正常主动消息路径对齐：补库时同样挂情绪三级链（语音不挂）
+          try { if (!_isV2 && window.mxAttachMood) window.mxAttachMood(msgObj, role, chatId); } catch(e) {}
           chat.messages.push(msgObj);
-          try{ window.dlog('回前台对账','✔补录 "'+String(content).slice(0,24)+'" time='+new Date(msgObj.time).toLocaleTimeString()+' 进 '+chatId); }catch(e){}
+          try{ window.dlog('回前台对账','✔补录 "'+_lbl+'" time='+new Date(msgObj.time).toLocaleTimeString()+' 进 '+chatId); }catch(e){}
           if (state.currentChatId !== chatId) state.unread[chatId] = (state.unread[chatId] || 0) + 1;
           chat.lastMessageTime = Date.now();
           delete map[t];
@@ -46902,6 +47015,24 @@ async function pushRoleMessage(roleId) {
   try {
     if (!isAIMode && msgType === 'text' && window.mxAttachMood) window.mxAttachMood(_mxPushMsg, role, chatId);
   } catch (e) {}
+  // 主动消息带【语音】前缀 → 真 mp3 语音条（不再显示"【语音】（文字…）"）
+  var _pvText = '';
+  try {
+    var _pvP = dnVoicePrefix(_mxPushMsg.content || '');
+    if (_pvP.hit && !dnVoiceAllowed()) _pvP = { hit: false, text: _pvP.text };
+    if (_pvP.hit && String(_pvP.text || '').trim()) {
+      _pvText = _pvP.text.trim();
+      if (typeof _ttsCheckAnyTTSKey === 'function' && _ttsCheckAnyTTSKey(roleId)) {
+        _mxPushMsg.type = 'voice'; _mxPushMsg.text = _pvText; _mxPushMsg.showText = false;
+        _mxPushMsg._voiceGenerating = true; delete _mxPushMsg.content;
+        try { popupContent = '[语音] ' + _pvText; } catch(e) {}
+      } else {
+        _mxPushMsg.content = _pvText;
+      }
+    } else if (_pvP.text && _pvP.text !== _mxPushMsg.content) {
+      _mxPushMsg.content = _pvP.text;
+    }
+  } catch (ePv) {}
   chat.messages.push(_mxPushMsg);
   try { saveMsgToDB(chatId, _mxPushMsg); } catch(e) {}
   // 多条形态：剩余词块作为后续消息补发（不弹通知）
@@ -48412,6 +48543,7 @@ function openFreqSettings() {
   // 加载音频字卡概率设置
   document.getElementById('audio-weight').value = state._audioWeight || 10;
   document.getElementById('audio-min-chance').value = Math.round((state._audioMinChance || 0.10) * 100);
+  var _echoEl0 = document.getElementById('dn-echo-pct'); if(_echoEl0) _echoEl0.value = Math.round((state._dnEchoPct === undefined ? 0.20 : state._dnEchoPct) * 100);
   
   // 加载推歌概率和朋友圈互动概率
   document.getElementById('song-push-chance').value = Math.round((state._songPushChance !== undefined ? state._songPushChance : 0.05) * 100);
@@ -48547,6 +48679,8 @@ function saveFreqSettings() {
   // 保存音频字卡概率设置
   state._audioWeight = parseInt(document.getElementById('audio-weight').value) || 10;
   state._audioMinChance = (parseInt(document.getElementById('audio-min-chance').value) || 10) / 100;
+  var _echoEl1 = document.getElementById('dn-echo-pct');
+  if(_echoEl1){ var _ev = parseInt(_echoEl1.value, 10); if(isNaN(_ev)) _ev = 20; state._dnEchoPct = Math.max(0, Math.min(100, _ev)) / 100; }
   
   // 保存推歌概率和朋友圈互动概率
   state._songPushChance = (parseInt(document.getElementById('song-push-chance').value) || 5) / 100;
@@ -62768,8 +62902,6 @@ function openRedPacketModal() {
   document.getElementById('rp-amount').value = '5.20';
   document.getElementById('rp-bless').value = '';
   document.getElementById('rp-count').value = '5';
-  _rpStickerPick = '';
-  updateRpStickerPreview();
 
   if (isGroup) {
     typeGroup.style.display = '';
@@ -62824,109 +62956,6 @@ function _distributeLuckyAmount(totalAmount, count) {
   return amounts;
 }
 
-// ================= 红包塞表情包 =================
-var _rpStickerPick = '';
-function _rpStickerChancePct() {
-  var v = state._rpStickerChance;
-  if (typeof v !== 'number' || isNaN(v)) v = 35;
-  if (v < 0) v = 0;
-  if (v > 100) v = 100;
-  return v;
-}
-// 我发红包时可挑的表情池：当前聊天各角色的可用表情（私库 + 允许时含公用库）+ 公用库
-function _rpStickerPoolForChat() {
-  var pool = [], seen = {};
-  try {
-    var chat = state.chats[state.currentChatId];
-    var rids = [];
-    if (chat) {
-      if (chat.type === 'group' && chat.memberIds) rids = chat.memberIds.slice();
-      else if (chat.roleId) rids = [chat.roleId];
-    }
-    rids.forEach(function (rid) {
-      var list = (typeof getRoleAvailableEmojis === 'function') ? (getRoleAvailableEmojis(rid) || []) : [];
-      list.forEach(function (e) { if (e && !seen[e]) { seen[e] = 1; pool.push(e); } });
-    });
-  } catch (e) {}
-  try {
-    var shared = (typeof getAllCustomEmojis === 'function') ? (getAllCustomEmojis() || []) : [];
-    shared.forEach(function (e) { if (e && !seen[e]) { seen[e] = 1; pool.push(e); } });
-  } catch (e) {}
-  return pool.filter(function (e) { return (typeof isValidEmojiContent === 'function') ? isValidEmojiContent(e) : !!e; });
-}
-// 角色发红包时按概率顺手贴一张（角色私库优先）
-function _rpRolePickSticker(roleId) {
-  try {
-    if (Math.random() * 100 >= _rpStickerChancePct()) return null;
-    var pool = (typeof getRoleAvailableEmojis === 'function') ? (getRoleAvailableEmojis(roleId) || []) : [];
-    pool = pool.filter(function (e) { return e && ((typeof isValidEmojiContent === 'function') ? isValidEmojiContent(e) : true); });
-    if (!pool.length) return null;
-    return pool[Math.floor(Math.random() * pool.length)];
-  } catch (e) { return null; }
-}
-function _rpStickerPreviewHtml(e) {
-  if (!e) return '';
-  var isText = (typeof _isTextEmoji === 'function') ? _isTextEmoji(e) : (String(e).indexOf('data:') !== 0 && String(e).indexOf('http') !== 0);
-  if (isText) return '<span style="font-size:26px;line-height:1;">' + escapeHtml(e) + '</span>';
-  return '<img src="' + e + '" style="width:100%;height:100%;object-fit:cover;" alt="表情">';
-}
-function updateRpStickerPreview() {
-  var box = document.getElementById('rp-sticker-preview');
-  var tip = document.getElementById('rp-sticker-tip');
-  if (!box) return;
-  if (_rpStickerPick) {
-    box.style.border = '1.5px solid #e5e7eb';
-    box.style.background = '#fff';
-    box.innerHTML = _rpStickerPreviewHtml(_rpStickerPick);
-    if (tip) tip.textContent = '已经挑好了，会贴在红包右上角～';
-  } else {
-    box.style.border = '1.5px dashed #e5e7eb';
-    box.style.background = 'transparent';
-    box.innerHTML = '<span style="font-size:20px;color:#bbb;">+</span>';
-    if (tip) tip.textContent = '点方框，从 TA 的表情库里挑一个塞进红包';
-  }
-}
-function openRpStickerPicker() {
-  renderRpStickerGrid();
-  openModal('rp-sticker-picker-modal');
-}
-function renderRpStickerGrid() {
-  var grid = document.getElementById('rp-sticker-grid');
-  if (!grid) return;
-  var pool = _rpStickerPoolForChat();
-  grid.innerHTML = '';
-  if (!pool.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-tertiary);font-size:12px;padding:24px 0;">还没有可用的表情包，先去表情库里加几张吧</div>';
-    return;
-  }
-  pool.forEach(function (e) {
-    var box = document.createElement('div');
-    box.style.cssText = 'height:60px;border-radius:10px;background:rgba(0,0,0,0.03);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;';
-    box.innerHTML = _rpStickerPreviewHtml(e);
-    box.onclick = function () { pickRpSticker(e); };
-    grid.appendChild(box);
-  });
-}
-function pickRpSticker(e) {
-  _rpStickerPick = e || '';
-  updateRpStickerPreview();
-  closeModal('rp-sticker-picker-modal');
-}
-function clearRpSticker() {
-  _rpStickerPick = '';
-  updateRpStickerPreview();
-  closeModal('rp-sticker-picker-modal');
-}
-function dnRpStickerChanceChange(inp) {
-  var v = parseInt(inp.value, 10);
-  if (isNaN(v)) v = 35;
-  if (v < 0) v = 0;
-  if (v > 100) v = 100;
-  state._rpStickerChance = v;
-  inp.value = v;
-  try { saveData(); } catch (e) {}
-}
-
 function sendRedPacket() {
   const amount = parseFloat(document.getElementById('rp-amount').value);
   const remark = document.getElementById('rp-bless').value.trim() || RP_BLESS_LIST[randomInt(0, RP_BLESS_LIST.length - 1)];
@@ -62954,7 +62983,6 @@ function sendRedPacket() {
     claimTime: null,
     claims: [] // 领取记录数组 [{roleId, amount, time}]
   };
-  if (_rpStickerPick) rpMsg.sticker = _rpStickerPick;
   
   if (chat.type === 'group') {
     var rpType = document.querySelector('input[name="rp-type"]:checked').value;
@@ -62994,7 +63022,6 @@ function sendRedPacket() {
   saveData();
   renderChatMessages();
   closeModal('redpacket-modal');
-  _rpStickerPick = '';
   showToast('红包已发送');
   
   // 设置24小时自动退回定时器
@@ -63176,28 +63203,6 @@ function openRedPacketDetail(msg, msgIndex) {
   document.getElementById('rp-detail-amount-text').textContent = rpFmt.text;
   document.getElementById('rp-detail-bless').textContent = msg.bless;
   document.getElementById('rp-detail-time-text').textContent = formatTimeShort(msg.time);
-
-  // 红包里塞的表情包，只在点开红包详情时显示
-  try {
-    var _dsEl = document.getElementById('rp-detail-sticker');
-    if (_dsEl) {
-      var _ds = msg.sticker;
-      if (_ds && typeof _ds === 'string') {
-        var _dsIsText = (typeof _isTextEmoji === 'function') ? _isTextEmoji(_ds) : (_ds.indexOf('data:') !== 0 && _ds.indexOf('http') !== 0);
-        if (_dsIsText) {
-          _dsEl.innerHTML = '<div style="font-size:46px;line-height:1.25;">' + escapeHtml(_ds) + '</div>';
-        } else {
-          _dsEl.innerHTML = '<img class="rp-detail-sticker-img" src="' + _ds + '" alt="表情" onerror="this.parentElement.style.display=\'none\'">';
-        }
-        _dsEl.style.display = 'block';
-      } else {
-        _dsEl.innerHTML = '';
-        _dsEl.style.display = 'none';
-      }
-    }
-  } catch (e) {
-    try { var _dsEl2 = document.getElementById('rp-detail-sticker'); if (_dsEl2) { _dsEl2.innerHTML = ''; _dsEl2.style.display = 'none'; } } catch (e2) {}
-  }
   
   // 标题：显示类型标签和个数
   var titleEl = document.getElementById('rp-detail-title');
@@ -63750,7 +63755,6 @@ function groupRoleSendRedPacket(chatId, roleId) {
     type: 'redpacket',
     amount: amount,
     bless: rpType === 'directed' ? '专属红包' : bless,
-    sticker: _rpRolePickSticker(roleId),
     rpType: rpType,
     totalCount: totalCount,
     claims: [],
@@ -64153,11 +64157,6 @@ function loadGroupPushSettingsUI() {
   var _qSw=document.getElementById('rolegroup-quote-enabled');
   if(_atSw) _atSw.checked=state.roleGroupAtEnabled===true;
   if(_qSw) _qSw.checked=state.roleGroupQuoteEnabled===true;
-  // 红包塞表情：回填概率
-  try {
-    var _rscEl = document.getElementById('rp-sticker-chance');
-    if (_rscEl) _rscEl.value = _rpStickerChancePct();
-  } catch (e) {}
 }
 
 // v13.2.9: 角色自建群「主动@ / 引用回复」开关（默认关，全局）
@@ -65474,6 +65473,13 @@ function openAIConfigModal() {
   }
   var _aiVoiceEl = document.getElementById('tts-ai-voice');
   if (_aiVoiceEl) _aiVoiceEl.checked = (tc.aiVoiceMode !== false);
+  var _aiPctEl = document.getElementById('tts-ai-voice-pct');
+  if (_aiPctEl) {
+    var _pctV = (tc.aiVoicePct !== undefined && tc.aiVoicePct !== null) ? Math.round(Number(tc.aiVoicePct)) : dnVoicePct();
+    _aiPctEl.value = _pctV;
+    var _pctLab = document.getElementById('tts-ai-voice-pct-val');
+    if (_pctLab) _pctLab.textContent = _pctV + '%';
+  }
   var _aiFreqEl = document.getElementById('tts-ai-voice-freq');
   if (_aiFreqEl) _aiFreqEl.value = tc.aiVoiceFreq || 'occasional';
   // 朗读间隔
@@ -65565,6 +65571,8 @@ function saveAIConfig() {
   if (_faSpeedEl) state.ttsConfig.faSpeed = parseFloat(_faSpeedEl.value) || 1.0;
   var _aiVoiceChk = document.getElementById('tts-ai-voice');
   if (_aiVoiceChk) state.ttsConfig.aiVoiceMode = _aiVoiceChk.checked;
+  var _aiPctInp = document.getElementById('tts-ai-voice-pct');
+  if (_aiPctInp) state.ttsConfig.aiVoicePct = Math.max(1, Math.min(100, Math.round(Number(_aiPctInp.value) || 25)));
   var _aiFreqSel = document.getElementById('tts-ai-voice-freq');
   if (_aiFreqSel) state.ttsConfig.aiVoiceFreq = _aiFreqSel.value;
   // 朗读间隔
@@ -73931,24 +73939,34 @@ function handleReadTouchEnd(e) {
     // 有选中文本时不触发
     const selection = window.getSelection();
     if (selection && selection.toString().trim().length > 0) return;
-    doReadFlip(deltaX < 0 ? 1 : -1);
-  }
-}
-
-// 统一的翻页入口：dir=1 下一页/下一章，dir=-1 上一页/上一章
-function doReadFlip(dir) {
-  if (!readState || readState.isFlipping) return;
-  if (readState.totalPages > 1) {
-    if (dir > 0) {
-      if (readState.currentPage < readState.totalPages - 1) flipToPage(readState.currentPage + 1, 'left');
-      else nextChapter();
+    
+    if (readState.totalPages > 1) {
+      // 多页模式：先翻页
+      if (deltaX < 0) {
+        // 向左滑 = 下一页
+        if (readState.currentPage < readState.totalPages - 1) {
+          flipToPage(readState.currentPage + 1, 'left');
+        } else {
+          // 已是最后一页，翻下一章
+          nextChapter();
+        }
+      } else {
+        // 向右滑 = 上一页
+        if (readState.currentPage > 0) {
+          flipToPage(readState.currentPage - 1, 'right');
+        } else {
+          // 已是第一页，翻上一章
+          prevChapter();
+        }
+      }
     } else {
-      if (readState.currentPage > 0) flipToPage(readState.currentPage - 1, 'right');
-      else prevChapter();
+      // 单页模式：直接切换章节
+      if (deltaX > 0) {
+        prevChapter();
+      } else {
+        nextChapter();
+      }
     }
-  } else {
-    if (dir > 0) nextChapter();
-    else prevChapter();
   }
 }
 
@@ -74280,27 +74298,9 @@ function initReadPageEvents() {
   const page = document.getElementById('page-read');
   if (!container || !page) return;
   
-  // 滑动翻页（手机）
+  // 滑动翻页
   container.addEventListener('touchstart', handleReadTouchStart, { passive: true });
   container.addEventListener('touchend', handleReadTouchEnd, { passive: true });
-
-  // 电脑端：鼠标按住横向拖拽也能翻页
-  var _rdDownX = null, _rdDownT = 0;
-  container.addEventListener('mousedown', function (e) {
-    if (e.button !== 0) return;
-    _rdDownX = e.clientX; _rdDownT = Date.now();
-  });
-  container.addEventListener('mouseup', function (e) {
-    if (_rdDownX === null) return;
-    var dx = e.clientX - _rdDownX, dt = Date.now() - _rdDownT;
-    _rdDownX = null;
-    if (Math.abs(dx) > 60 && dt < 900) {
-      var sel = window.getSelection();
-      if (sel && sel.toString().trim().length > 0) return;
-      doReadFlip(dx < 0 ? 1 : -1);
-    }
-  });
-  container.addEventListener('mouseleave', function () { _rdDownX = null; });
   
   // 绑定初始 slide 点击
   bindInitialSlideClick();
@@ -76267,7 +76267,7 @@ function initMusicPlayer() {
         onpause="document.getElementById('music-disc').classList.remove('playing');"
       ></audio>`;
     } else {
-      container.innerHTML = `<div style="padding:20px;color:#6b5b95;font-size:12px;">无法解析此链接，请换其他音乐链接</div>`;
+      container.innerHTML = `<div style="padding:20px;color:#6b5b95;font-size:12px;">无法解析此链接，请换网易云音乐链接</div>`;
     }
   }).catch(function() {
     container.innerHTML = `<div style="padding:20px;color:#6b5b95;font-size:12px;">链接解析失败</div>`;
@@ -78237,9 +78237,183 @@ window.openLinkImportModal = openLinkImportModal;
 window.closeLinkImportModal = closeLinkImportModal;
 window.confirmLinkImport = confirmLinkImport;
 
-// 点击聊天内音乐卡片播放（仅本地/自定义链接曲目）
-function playChatMusicCard(trackId) {
-  if (trackId) { playLocalTrack(trackId); }
+// ---- 网易云在线搜索 ----
+// 多个公共接口备用，一个挂了自动切下一个
+var NETEASE_API_BASES = [
+  'https://music.mcseekeri.com',
+  'https://ncm.zhenxin.me',
+  'https://zm.i9mr.com',
+  'https://zm.wwoyun.cn'
+];
+
+function openNeteaseSearchModal() {
+  var modal = document.getElementById('netease-search-modal');
+  modal.style.display = 'flex';
+  setTimeout(function() {
+    document.getElementById('netease-search-input').focus();
+  }, 100);
+}
+function closeNeteaseSearchModal() {
+  document.getElementById('netease-search-modal').style.display = 'none';
+}
+
+function doNeteaseSearch() {
+  var keyword = document.getElementById('netease-search-input').value.trim();
+  if (!keyword) { showToast('请输入搜索关键词'); return; }
+  var resultsDiv = document.getElementById('netease-search-results');
+  resultsDiv.innerHTML = '<div style="color:rgba(255,255,255,0.4);text-align:center;padding:30px 0;font-size:13px;">搜索中...</div>';
+  
+  var query = '/search?keywords=' + encodeURIComponent(keyword) + '&limit=20&type=1';
+  var idx = 0;
+  
+  function tryNext() {
+    if (idx >= NETEASE_API_BASES.length) {
+      resultsDiv.innerHTML = '<div style="color:#ef4444;text-align:center;padding:30px 0;font-size:13px;">搜索失败，请稍后重试<br><span style="font-size:11px;color:rgba(255,255,255,0.3);">如接口不可用，请尝试手动添加歌曲</span></div>';
+      return;
+    }
+    var base = NETEASE_API_BASES[idx];
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function() { controller.abort(); }, 8000);
+    fetch(base + query, { signal: controller.signal })
+      .then(function(r) { clearTimeout(timeoutId); return r.json(); })
+      .then(function(data) {
+        if (!data.result || !data.result.songs || data.result.songs.length === 0) {
+          // 有些接口返回格式不同，检查其他可能的结果字段
+          if (data.code === 400 || data.code === 404) {
+            resultsDiv.innerHTML = '<div style="color:rgba(255,255,255,0.35);text-align:center;padding:30px 0;font-size:13px;">没有找到相关歌曲</div>';
+            return;
+          }
+          resultsDiv.innerHTML = '<div style="color:rgba(255,255,255,0.35);text-align:center;padding:30px 0;font-size:13px;">没有找到相关歌曲</div>';
+          return;
+        }
+        renderNeteaseResults(data.result.songs);
+      })
+      .catch(function(err) {
+        console.error('接口 ' + base + ' 失败:', err);
+        idx++;
+        tryNext();
+      });
+  }
+  
+  function renderNeteaseResults(songs) {
+    var html = '';
+    songs.forEach(function(song) {
+      var artists = (song.artists || []).map(function(a) { return a.name; }).join(' / ');
+      var album = song.album || {};
+      var albumPic = album.picUrl || '';
+      var songId = song.id;
+      var fee = song.fee || 0; // 0=免费, 1=VIP, 8=付费
+      var isVip = (fee === 1 || fee === 8);
+      var safeName = escapeHtml(song.name).replace(/'/g, "\\'");
+      var safeArtist = escapeHtml(artists).replace(/'/g, "\\'");
+      html += '<div class="netease-search-item" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;cursor:pointer;transition:background 0.15s;margin-bottom:4px;" onmouseover="this.style.background=\'rgba(167,139,250,0.1)\'" onmouseout="this.style.background=\'transparent\'">';
+      if (albumPic) {
+        html += '<img src="' + albumPic + '?param=80y80" style="width:40px;height:40px;border-radius:4px;object-fit:cover;flex-shrink:0;" onerror="this.style.display=\'none\'">';
+      } else {
+        html += '<div style="width:40px;height:40px;border-radius:4px;background:rgba(167,139,250,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#7c6aa8;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div>';
+      }
+      html += '<div style="flex:1;min-width:0;"><div style="font-size:14px;color:#e2d9f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + safeName;
+      if (isVip) {
+        html += ' <span style="font-size:10px;color:#fbbf24;background:rgba(251,191,36,0.15);padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle;">VIP</span>';
+      }
+      html += '</div><div style="font-size:12px;color:#7c6aa8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + safeArtist + '</div></div>';
+      html += '<button onclick="event.stopPropagation();addNeteaseSong(' + songId + ',\'' + safeName + '\',\'' + safeArtist + '\',\'' + albumPic + '\',' + fee + ')" style="padding:6px 12px;border-radius:6px;border:none;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;cursor:pointer;font-size:12px;white-space:nowrap;flex-shrink:0;">添加</button>';
+      html += '</div>';
+    });
+    resultsDiv.innerHTML = html;
+  }
+  
+  tryNext();
+}
+
+// 获取歌曲真实播放地址的专用接口（搜索接口和URL接口分开设配）
+var NETEASE_URL_API_BASES = [
+  { base: 'https://ncm.landdy.cn', path: '/song/url/v1?id=', extra: '&level=standard' },
+  { base: 'http://iwenwiki.com:3000', path: '/song/url?id=', extra: '' }
+];
+
+// 通用函数：根据歌曲ID获取真实播放URL，返回 Promise<string|null>
+function fetchNeteaseSongUrl(songId) {
+  var idx = 0;
+  function tryNext() {
+    if (idx >= NETEASE_URL_API_BASES.length) return Promise.resolve(null);
+    var api = NETEASE_URL_API_BASES[idx];
+    var urlCtrl = new AbortController();
+    var urlTimeout = setTimeout(function() { urlCtrl.abort(); }, 8000);
+    return fetch(api.base + api.path + songId + api.extra, { signal: urlCtrl.signal })
+      .then(function(r) { clearTimeout(urlTimeout); return r.json(); })
+      .then(function(data) {
+        if (data.data && data.data.length > 0 && data.data[0].url) {
+          return data.data[0].url;
+        }
+        idx++;
+        return tryNext();
+      })
+      .catch(function() {
+        idx++;
+        return tryNext();
+      });
+  }
+  return tryNext();
+}
+
+function addNeteaseSong(songId, name, artist, albumPic, fee) {
+  showToast('正在获取播放地址...');
+  fetchNeteaseSongUrl(songId).then(function(realUrl) {
+    if (!realUrl) {
+      showToast('该歌曲暂无可用播放地址（可能需VIP）');
+      return;
+    }
+    var track = {
+      id: 'track_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+      neteaseId: songId,
+      name: name,
+      artist: artist,
+      albumCover: albumPic,
+      onlineUrl: realUrl,
+      uploadTime: Date.now(),
+      duration: 0,
+      fee: fee || 0 // 0=免费, 1=VIP, 8=付费
+    };
+    MusicDB.addTrack(track).then(function() {
+      musicPlayerState.playlist.push({
+        id: track.id, name: track.name, artist: track.artist,
+        duration: 0, objectUrl: null, fee: fee || 0
+      });
+      showToast('已添加: ' + name);
+      renderPlaylist();
+      renderMusicLibrary();
+      playLocalTrack(track.id);
+      closeNeteaseSearchModal();
+    }).catch(function(err) {
+      console.error('添加失败:', err);
+      showToast('添加失败，请重试');
+    });
+  });
+}
+
+window.openNeteaseSearchModal = openNeteaseSearchModal;
+window.closeNeteaseSearchModal = closeNeteaseSearchModal;
+window.doNeteaseSearch = doNeteaseSearch;
+window.addNeteaseSong = addNeteaseSong;
+
+// 点击聊天内音乐卡片播放
+function playChatMusicCard(trackId, neteaseId) {
+  if (trackId) {
+    playLocalTrack(trackId);
+  } else if (neteaseId) {
+    // 通过网易云ID获取真实URL播放
+    showToast('正在获取播放地址...');
+    fetchNeteaseSongUrl(neteaseId).then(function(url) {
+      if (!url) { showToast('该歌曲暂无可用播放地址'); return; }
+      if (!musicPlayerState.audio) {
+        musicPlayerState.audio = new Audio();
+      }
+      musicPlayerState.audio.src = url;
+      musicPlayerState.audio.play().catch(function(e) { showToast('播放失败'); });
+      showToast('正在播放...');
+    });
+  }
 }
 window.playChatMusicCard = playChatMusicCard;
 
@@ -91645,7 +91819,7 @@ window.gardenBloomDates = function () {
   window.gyBindSettings=bindSettings;
 
   /* ---------- DOM 动态注入 ---------- */
-  var GAN_DOM_HTML = '<div id="gy-scan" aria-label="感应扫描">  <video id="gy-video" autoplay playsinline muted></video>  <canvas id="gy-canvas"></canvas>  <div class="gy-topbar">    <button class="gy-tbtn" id="gy-close" aria-label="退出">✕</button>    <div class="gy-title">感&nbsp;应</div>    <button class="gy-tbtn" id="gy-mode" aria-label="切换光幕">◐</button>  </div>  <div class="gy-hint" id="gy-hint">慢慢转动手机，环顾四周找找 TA</div>  <div class="gy-wordcard" id="gy-wordcard"></div>  <div class="gy-bottom">    <button class="gy-sidebtn" id="gy-again" title="重新感应"><span class="ico">🔄</span>重感</button>    <button class="gy-shutter" id="gy-shutter" aria-label="拍下"></button>    <button class="gy-sidebtn" id="gy-tune" title="光色"><span class="ico">🎨</span>光色</button>  </div>  <div class="gy-flash" id="gy-flash"></div>  <div class="gy-perm" id="gy-perm">    <div class="big">🌫️</div>    <p id="gy-perm-text">感应需要打开摄像头，借真实光影看见 TA 的灵韵。</p>    <button id="gy-perm-ask">允许使用摄像头</button>    <button class="ghost" id="gy-perm-dim">先用纯光幕感应</button>    <p style="margin:14px 4px 0;font-size:11px;line-height:1.6;color:rgba(255,255,255,0.5);">画面仅在本机实时处理，不会上传、存储或用于人脸识别；感应结果为虚构娱乐效果，不代表任何真实人物状态。</p>  </div></div><div class="gy-colmodal" id="gy-colmodal">  <div class="gy-colsheet">    <h3>灵韵光色</h3>    <div class="sub">为每个角色挑一种随身的光。黑色 = 吸光的幽洞，只余一圈冷辉。</div>    <div id="gy-collist"></div>    <button class="gy-colclose" id="gy-colclose">完成</button>  </div></div>';
+  var GAN_DOM_HTML = '<div id="gy-scan" aria-label="感应扫描">  <video id="gy-video" autoplay playsinline muted></video>  <canvas id="gy-canvas"></canvas>  <div class="gy-topbar">    <button class="gy-tbtn" id="gy-close" aria-label="退出">✕</button>    <div class="gy-title">感&nbsp;应</div>    <button class="gy-tbtn" id="gy-mode" aria-label="切换光幕">◐</button>  </div>  <div class="gy-hint" id="gy-hint">慢慢转动手机，环顾四周找找 TA</div>  <div class="gy-wordcard" id="gy-wordcard"></div>  <div class="gy-bottom">    <button class="gy-sidebtn" id="gy-again" title="重新感应"><span class="ico">🔄</span>重感</button>    <button class="gy-shutter" id="gy-shutter" aria-label="拍下"></button>    <button class="gy-sidebtn" id="gy-tune" title="光色"><span class="ico">🎨</span>光色</button>  </div>  <div class="gy-flash" id="gy-flash"></div>  <div class="gy-perm" id="gy-perm">    <div class="big">🌫️</div>    <p id="gy-perm-text">感应需要打开摄像头，借真实光影看见 TA 的灵韵。</p>    <button id="gy-perm-ask">允许使用摄像头</button>    <button class="ghost" id="gy-perm-dim">先用纯光幕感应</button>  </div></div><div class="gy-colmodal" id="gy-colmodal">  <div class="gy-colsheet">    <h3>灵韵光色</h3>    <div class="sub">为每个角色挑一种随身的光。黑色 = 吸光的幽洞，只余一圈冷辉。</div>    <div id="gy-collist"></div>    <button class="gy-colclose" id="gy-colclose">完成</button>  </div></div>';
   var _domReady=false;
   function bootstrap(){
     if(_domReady) return; _domReady=true;
