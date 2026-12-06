@@ -20047,6 +20047,7 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
     cb2.addEventListener("change", sync);
   }
 })();</script>
+
 <script>
 (function(){
   function applyH(){
@@ -21926,10 +21927,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
               <div class="more-item-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
               <div class="more-item-label">陪伴模式</div>
             </div>
-            <div class="more-item" onclick="openJealousyModal(); toggleMorePanel();">
-              <div class="more-item-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
-              <div class="more-item-label">查手机 <span id="jealousy-status" style="font-size:11px;opacity:0.7;">(开)</span></div>
-            </div>
             <div class="more-item" onclick="openQuoteLibrary(); toggleMorePanel();">
               <div class="more-item-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></div>
               <div class="more-item-label">文案库</div>
@@ -22978,10 +22975,10 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
         <div class="freq-row"><label>拍一拍</label><input type="number" class="evtprob" data-k="pat" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row"><label>涂鸦回图</label><input type="number" class="evtprob" data-k="draw" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row"><label>分享位置</label><input type="number" class="evtprob" data-k="location" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
+        <div class="freq-row"><label>推歌</label><input type="number" class="evtprob" data-k="song" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row"><label>打电话</label><input type="number" class="evtprob" data-k="call" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row"><label>红包</label><input type="number" class="evtprob" data-k="redpacket" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row"><label>撤回消息</label><input type="number" class="evtprob" data-k="recall" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
-        <div class="freq-row"><label>推视频</label><input type="number" class="evtprob" data-k="bili" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <div class="freq-row" style="margin-top:6px;"><label style="color:#5b6cff;font-weight:600;">什么都不发生（正常回复）</label><input type="number" class="evtprob" data-k="none" min="0" max="100" onchange="dnEvtChange(this)"><span>%</span></div>
         <p style="font-size: 11px; color: var(--text-tertiary); margin:6px 0 0;">合计 <span id="evt-sum" style="font-weight:600;">100</span>% ｜ 什么都不发生 <span id="evt-none" style="font-weight:600;">51</span>%</p>
         <div class="freq-row" style="margin-top:10px;border-top:1px dashed var(--card-border);padding-top:10px;">
@@ -22990,36 +22987,6 @@ body.dark-mode #tts-player-bar .tts-bar-stop {
           <span>%</span>
         </div>
         <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">TA 偶尔会发一张申请卡，问能不能把上面某项概率调高一点（同意就直接生效）</p>
-      </div>
-
-      <div class="freq-section">
-        <div class="freq-section-title">🎵 主动推歌概率</div>
-        <div class="freq-row">
-          <label>推歌概率</label>
-          <input type="number" id="song-push-chance" value="5" min="0" max="100">
-          <span>%</span>
-        </div>
-        <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">角色在主动消息中推荐歌曲的概率</p>
-      </div>
-
-      <div class="freq-section">
-        <div class="freq-section-title">📺 主动推视频概率</div>
-        <div class="freq-row">
-          <label>推视频概率</label>
-          <input type="number" id="bili-push-chance" value="2" min="0" max="100">
-          <span>%</span>
-        </div>
-        <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">角色在主动消息中推一条B站免费视频的概率；只推免费内容，会员/付费/番剧正片自动跳过。点卡片在应用内播放</p>
-      </div>
-
-      <div class="freq-section">
-        <div class="freq-section-title">📍 位置分享概率</div>
-        <div class="freq-row">
-          <label>位置卡概率</label>
-          <input type="number" id="ls-push-chance" value="10" min="0" max="100">
-          <span>%</span>
-        </div>
-        <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">角色主动消息随机发送位置卡（现实/虚构各50%）的概率；现实位置围绕你设的家/公司，需在【位置与天气】填高德Key</p>
       </div>
 
       <div class="freq-section">
@@ -28790,6 +28757,13 @@ ${role.persona ? '角色人设：' + role.persona : ''}
 请解读这篇日记背后的情感和没说出口的话：`;
   }
   
+// 注入世界书设定
+  if (typeof window.getWorldbookPrompt === 'function') {
+    try {
+      const _wbScene = window.getWorldbookPrompt(role.id, diaryContent || '');
+      if (_wbScene) systemPrompt += _wbScene;
+    } catch(e) {}
+  }
 // 注入用户自定义回复逻辑（仅角色视角/第一人称）
   if (typeof injectReplyLogic === 'function' && isFirstPerson) {
     const _customLogic = injectReplyLogic('diaryInterpret');
@@ -33899,7 +33873,6 @@ let state = {
   _audioMinChance: 0.10,   // 音频保底概率（默认10%）
   _dnEchoPct: 0.50,        // 复述概率（独立，默认50%，只字卡模式）
   _songPushChance: 0.05,   // 主动推歌概率（默认5%）
-  _biliPushChance: 0.02,   // 主动推视频概率（默认2%）
   _momentInteractChance: 0.80, // 朋友圈互动概率（默认80%）
   questionnaires: [], // 问卷列表
   questionPool: [], // 题库（角色问用户时使用的开放题）[{id, title}]
@@ -35005,6 +34978,13 @@ ${role.name}和${userName}（用户）的关系：请参考角色设定和已知
     userPrompt = `「${role.name}」发了条朋友圈：「${_imgInfo}」\n请用第三人称解读TA发这条朋友圈时的心情和没说出口的话。注意：你是旁观者，用"TA"来描述，不要用"我"。`;
   }
   
+// 注入世界书设定
+  if (typeof window.getWorldbookPrompt === 'function') {
+    try {
+      const _wbScene = window.getWorldbookPrompt(role.id, (content || ''));
+      if (_wbScene) systemPrompt += _wbScene;
+    } catch(e) {}
+  }
 // 注入用户自定义回复逻辑（仅角色视角/第一人称）
   if (typeof injectReplyLogic === 'function' && isFirstPerson) {
     const _customLogic = injectReplyLogic('momentInterpret');
@@ -35064,7 +35044,7 @@ async function callAIMomentCommentInterpret(commentContent, role, moment, replyT
       '→ **绝不允许**解读成你对' + _replyTargetName + '有任何真感情、浪漫心意、暗恋或心动，这是绝对红线\n' +
       '→ 你是' + role.name + '，你跟' + _replyTargetName + '就是哥们/对手/损友，不可能有爱情';
 
-  const systemPrompt = '你现在是"' + role.name + '"。用户在问你评论这条朋友圈时是什么想法，你随意聊聊就好。\n' +
+  let systemPrompt = '你现在是"' + role.name + '"。用户在问你评论这条朋友圈时是什么想法，你随意聊聊就好。\n' +
     '【你的身份】' + role.name + (role.persona ? '\n角色人设：' + role.persona : '') + '\n\n' +
     '【朋友圈内容】' + _postContent + '\n' +
     '【朋友圈作者】' + _authorName + (_isAuthorUser ? '（即用户本人）' : '（另一个角色，不是用户，你跟TA之间不是恋爱关系）') + '\n\n' +
@@ -35089,6 +35069,13 @@ async function callAIMomentCommentInterpret(commentContent, role, moment, replyT
     '【输出】\n' +
     '1-2句话，自然口语化，直接输出，不加前缀。必须有' + role.name + '本人的说话风格和辨识度。';
   
+// 注入世界书设定
+  if (typeof window.getWorldbookPrompt === 'function') {
+    try {
+      const _wbComment = window.getWorldbookPrompt(role.id, commentContent || '');
+      if (_wbComment) systemPrompt += _wbComment;
+    } catch(e) {}
+  }
 // 注入用户自定义回复逻辑（仅角色视角）
   if (typeof injectReplyLogic === 'function') {
     const _customLogic = injectReplyLogic('commentInterpret');
@@ -36493,10 +36480,8 @@ function loadData() {
         state.gameHistory = [];
       }
       
-      // 兼容旧数据：确保chatMode存在
-      if (!state.chatMode) {
-        state.chatMode = 'wordcard';
-      }
+      // 分享版：强制字卡模式（引擎不再认旧数据里的 ai）
+      state.chatMode = 'wordcard';
       
       // 兼容旧数据：确保观影历史存在
 
@@ -36634,7 +36619,6 @@ function loadData() {
       if (state._audioMinChance === undefined) state._audioMinChance = 0.10;
       if (state._dnEchoPct === undefined || state._dnEchoPct === 0.20) state._dnEchoPct = 0.50;
       if (state._songPushChance === undefined) state._songPushChance = 0.05;
-      if (state._biliPushChance === undefined) state._biliPushChance = 0.02;
       if (typeof state._dnAskPct !== 'number') state._dnAskPct = 0.20;
       if (state._momentInteractChance === undefined) state._momentInteractChance = 0.80;
 
@@ -37059,7 +37043,7 @@ async function initDataAsync() {
       });
       if (!state.callLogs) state.callLogs = [];
       if (!state.gameHistory) state.gameHistory = [];
-      if (!state.chatMode) state.chatMode = 'wordcard';
+      state.chatMode = 'wordcard'; // 分享版强制字卡模式
       if (!state.emojiList) state.emojiList = [...DEFAULT_EMOJIS];
       if (!state.audioCards) state.audioCards = [];
       
@@ -37167,7 +37151,7 @@ async function initDataAsync() {
           if (!role.wordcardGroups) role.wordcardGroups = [];
         });
         if (!state.callLogs) state.callLogs = [];
-        if (!state.chatMode) state.chatMode = 'wordcard';
+        state.chatMode = 'wordcard'; // 分享版强制字卡模式
         if (!state.emojiList) state.emojiList = [...DEFAULT_EMOJIS];
         if (!state.avatarFrames) state.avatarFrames = {};
         
@@ -45243,157 +45227,6 @@ function clearCurrentMemory() {
 
 // ==========================================
 
-// ===== code189: 推视频（B站免费视频，照自用版做法：角色自己搜 → 推送到聊天）=====
-window.dnBiliKeywords = function(roleId){
-  var kw=[];
-  function add(w){ w=String(w||'').trim(); if(w.length>=2&&w.length<=6&&kw.indexOf(w)<0) kw.push(w); }
-  var roots=['猫','狗','兔','鸟','花','云','月','星','雨','雪','海','山','风','晚霞','日落','日出','天空',
-    '歌','音乐','钢琴','吉他','白噪音','asmr','ASMR','美食','奶茶','咖啡','蛋糕','火锅','零食','甜品',
-    '旅行','vlog','风景','露营','散步','城市','夜景','烟花','森林','公园','游乐园','漫画','动画','治愈',
-    '手作','画画','舞','游戏','手工','摄影','彩虹','星空'];
-  function concrete(w){ w=String(w||''); if(w.length<2||w.length>6) return false; for(var i=0;i<roots.length;i++){ if(w.indexOf(roots[i])>=0) return true; } return false; }
-  try{
-    var ro=state.roles[roleId];
-    if(ro && typeof getAvailableWordcards==='function'){
-      try{ var wc=getAvailableWordcards(ro)||[]; var g=0; while(kw.length<18&&g<200){ g++; add(String(wc[Math.floor(Math.random()*wc.length)]||'')); } }catch(e){}
-    }
-  }catch(e){}
-  ['治愈动画','猫咪','白噪音','轻音乐','晚霞','治愈vlog','美食','星空','下雨','手作'].forEach(function(k){ if(kw.length<20) add(k); });
-  return kw;
-};
-// code190: 只推免费可看：过滤会员/付费/番剧影视正片/长课程
-window.dnBiliIsFree = function(v){
-  try{
-    var title=String(v.title||'').replace(/<[^>]+>/g,'');
-    if(/会员|VIP专享|vip专享|大会员|付费|购买|点播|超前|收费|解锁|试看|限免/.test(title)) return false;
-    var dm=String(v.duration||'').match(/(\d+):(\d+)(?::(\d+))?/), sec=0;
-    if(dm){ if(dm[3]) sec=(+dm[1])*3600+(+dm[2])*60+(+dm[3]); else sec=(+dm[1])*60+(+dm[2]); }
-    if(sec>26*60) return false;
-    return true;
-  }catch(e){ return true; }
-};
-window.dnBiliSearch = function(keyword){
-  return new Promise(function(resolve){
-    var _done=false;
-    function _resOnce(v){ if(!_done){ _done=true; resolve(v); } }
-    var _to=setTimeout(function(){ _resOnce(null); },8000);
-    var kw=encodeURIComponent(String(keyword||''));
-    var urls=[
-      'https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword='+kw+'&page=1&order=totalrank',
-      'https://api.bilibili.com/x/web-interface/wbi/search/type?search_type=video&keyword='+kw+'&page=1'
-    ];
-    var ui=0;
-    function parseJson(txt){
-      try{
-        var j=JSON.parse(txt);
-        var arr=(j&&j.data&&(j.data.result||(j.data.vlist)))||[];
-        var cand=[];
-        arr.forEach(function(v){
-          if(!v) return;
-          var bvid=v.bvid||''; var aid=v.aid||v.id||'';
-          if(!bvid&&!aid) return;
-          var title=String(v.title||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').trim();
-          if(!title) return;
-          var pic=v.pic||''; if(pic&&pic.indexOf('//')===0) pic='https:'+pic;
-          var link=v.redirect||(bvid?('https://www.bilibili.com/video/'+bvid):('https://www.bilibili.com/video/av'+aid));
-          var item={bvid:bvid,aid:aid,title:title,author:String(v.author||'UP主'),duration:String(v.duration||''),pic:pic,link:link};
-          if(window.dnBiliIsFree(v)) cand.push(item);
-        });
-        if(cand.length){
-          var _seen={};
-          try{
-            Object.keys(state.chats||{}).forEach(function(cid){
-              var ms=state.chats[cid]&&state.chats[cid].messages; if(!ms) return;
-              for(var q=ms.length-1,n=0;q>=0&&n<40;q--,n++){ var mm=ms[q]; if(mm&&mm.type==='bilibili'){ if(mm.bvid)_seen[mm.bvid]=1; if(mm.aid)_seen['a'+mm.aid]=1; } }
-            });
-          }catch(e){}
-          var pool=cand.slice(0,20).filter(function(c){ return !(c.bvid&&_seen[c.bvid]) && !(c.aid&&_seen['a'+c.aid]); });
-          if(pool.length<3) pool=cand.slice(0,20);
-          if(!pool.length) pool=cand;
-          var off=pool.length>10?Math.floor(Math.random()*(pool.length-10)):0;
-          var win=pool.slice(off,off+10);
-          resolve(win[Math.floor(Math.random()*win.length)]||pool[0]); return true;
-        }
-      }catch(e){}
-      return false;
-    }
-    function viaProxy(u){
-      var proxies=[
-        function(x){return 'https://corsproxy.io/?url='+encodeURIComponent(x);},
-        function(x){return 'https://api.allorigins.win/raw?url='+encodeURIComponent(x);}
-      ];
-      var pi=0;
-      function next(){
-        if(pi>=proxies.length){ ui++; if(ui<urls.length){ direct(urls[ui]); } else resolve(null); return; }
-        fetch(proxies[pi](u),{headers:{'Accept':'application/json'}}).then(function(r){return r.text();}).then(function(t){
-          if(!parseJson(t)){ pi++; next(); }
-        }).catch(function(){ pi++; next(); });
-      }
-      next();
-    }
-    function direct(u){
-      fetch(u,{credentials:'omit',headers:{'Accept':'application/json'}}).then(function(r){return r.text();}).then(function(t){
-        if(!parseJson(t)) viaProxy(u);
-      }).catch(function(){ viaProxy(u); });
-    }
-    direct(urls[0]);
-  });
-};
-window.dnTryPushBiliVideo = function(roleId){
-  return new Promise(function(resolve){
-    try{
-      var role=state.roles[roleId]; if(!role){ resolve(null); return; }
-      var chatId='private_'+roleId, chat=state.chats[chatId]; if(!chat){ resolve(null); return; }
-      var kws=window.dnBiliKeywords(roleId);
-      var tries=kws.slice(0,5), ti=0;
-      function nextKw(){
-        if(ti>=tries.length){ resolve(null); return; }
-        var kw=tries[ti++];
-        window.dnBiliSearch(kw).then(function(v){ if(v){ pushBili(v,kw); } else { nextKw(); } }).catch(function(){ nextKw(); });
-      }
-      function pushBili(v,kw){
-        try{
-          var msg={ id:'msg_'+Date.now()+'_bv', from:roleId, fromRoleId:roleId, type:'bilibili', time:Date.now(),
-            bvid:v.bvid, aid:v.aid, title:v.title, author:v.author, duration:v.duration, cover:v.pic, link:v.link, keyword:kw,
-            content:'[B站视频] '+v.title };
-          chat.messages.push(msg);
-          try{ if(typeof saveMsgToDB==='function') saveMsgToDB(chatId,msg); }catch(e){}
-          chat.lastMessageTime=Date.now(); chat.lastMessagePreview='[B站视频] '+String(v.title||'').slice(0,18);
-          try{ saveData(); }catch(e){}
-          if(state.currentChatId!==chatId){
-            state.unread[chatId]=(state.unread[chatId]||0)+1;
-            try{ if(typeof sendSystemNotify==='function') sendSystemNotify(role.name,'给你分享了一个B站视频：'+String(v.title||'').slice(0,18),chatId); }catch(e){}
-          }
-          try{ if(typeof showNewMsgPopup==='function') showNewMsgPopup(chatId, role.name, role.avatar, '给你分享了一个B站视频', false); }catch(e){}
-          if(state.currentChatId===chatId && typeof renderChatMessages==='function') renderChatMessages();
-          resolve(v);
-        }catch(e){ resolve(null); }
-      }
-      nextKw();
-    }catch(e){ resolve(null); }
-  });
-};
-// code190: 应用内全屏播放（player.bilibili.com 内嵌，不拉起B站App、不外跳）
-window.dnInAppEmbed=function(embedUrl){
-  try{
-    var old=document.getElementById('dn-embed-player'); if(old) old.remove();
-    var ov=document.createElement('div'); ov.id='dn-embed-player';
-    ov.style.cssText='position:fixed;inset:0;z-index:1000000;background:#000;display:flex;flex-direction:column;';
-    var bar=document.createElement('div');
-    bar.style.cssText='flex:0 0 auto;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#111;color:#fff;font-size:15px;';
-    var tt=document.createElement('div'); tt.textContent='哔哩哔哩 · 应用内播放';
-    var cl=document.createElement('div'); cl.textContent='✕'; cl.style.cssText='font-size:22px;cursor:pointer;line-height:1;padding:4px 8px;';
-    cl.onclick=function(){ ov.remove(); };
-    bar.appendChild(tt); bar.appendChild(cl);
-    var wrap=document.createElement('div'); wrap.style.cssText='flex:1;position:relative;background:#000;';
-    var ifr=document.createElement('iframe');
-    ifr.setAttribute('src',embedUrl); ifr.setAttribute('frameborder','0'); ifr.setAttribute('allowfullscreen','true');
-    ifr.setAttribute('allow','autoplay; fullscreen; encrypted-media; picture-in-picture');
-    ifr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';
-    wrap.appendChild(ifr); ov.appendChild(bar); ov.appendChild(wrap);
-    document.body.appendChild(ov);
-  }catch(e){ try{ showToast('播放器打开失败'); }catch(e2){} }
-};
 window.dnOpenBili=function(enc,roleId){
   try{
     var link=decodeURIComponent(enc||'');
@@ -45411,9 +45244,9 @@ window.dnOpenBili=function(enc,roleId){
 };
 
 // ===== 回复动作概率（8项互斥，合计100%）+ 角色申请调概率 =====
-window.DN_EVT_KEYS = ['emoji','pat','draw','location','call','redpacket','recall','bili'];
-window.DN_EVT_LABEL = { emoji:'表情包', pat:'拍一拍', draw:'涂鸦回图', location:'分享位置', call:'打电话', redpacket:'发红包', recall:'撤回消息', bili:'推视频' };
-window.DN_EVT_DEFAULT = { emoji:15, pat:8, draw:5, location:5, call:5, redpacket:5, recall:3, bili:3, none:51 };
+window.DN_EVT_KEYS = ['emoji','pat','draw','location','song','call','redpacket','recall'];
+window.DN_EVT_LABEL = { emoji:'表情包', pat:'拍一拍', draw:'涂鸦回图', location:'分享位置', song:'推歌', call:'打电话', redpacket:'发红包', recall:'撤回消息' };
+window.DN_EVT_DEFAULT = { emoji:15, pat:8, draw:5, location:5, song:3, call:5, redpacket:5, recall:3, none:51 };
 function _dnEvtScale(arr, want){
   var sum = 0; arr.forEach(function(x){ sum += Math.max(0, Math.round(x||0)); });
   if (sum <= 0) { var eq = Math.round(want/arr.length); return arr.map(function(){ return eq; }); }
@@ -45532,10 +45365,25 @@ window.dnRunEvtAction = function(roleId, key){
     if (key === 'pat') { if (typeof triggerRolePat === 'function') triggerRolePat(roleId); return; }
     if (key === 'draw') { if (typeof sendRoleDraw === 'function') sendRoleDraw(roleId); return; }
     if (key === 'location') { if (window.lsTryRoleLocation) { window.lsTryRoleLocation(roleId).catch(function(){}); } return; }
+    if (key === 'song') {
+      try {
+        MusicDB.getAllTracks().then(function(list){
+          if (!list || !list.length) return;
+          var t = list[Math.floor(Math.random()*list.length)];
+          var chatId = 'private_' + roleId, chat = state.chats[chatId]; if (!chat) return;
+          var card = JSON.stringify({ name:t.name||'一首歌', artist:t.artist||'', albumCover:t.albumCover||'', trackId:t.id||'', neteaseId:t.neteaseId||'' });
+          var m = { id:'msg_'+Date.now()+'_song', from:roleId, fromRoleId:roleId, type:'music', content:card, time:Date.now() };
+          chat.messages.push(m); chat.lastMessageTime = Date.now();
+          try { saveMsgToDB(chatId, m); } catch(e) {}
+          try { saveData(); } catch(e) {}
+          if (state.currentChatId === chatId) renderChatMessages(); else renderChatList();
+        }).catch(function(){});
+      } catch(e) {}
+      return;
+    }
     if (key === 'call') { if (typeof roleCallIn === 'function') roleCallIn(roleId); return; }
     if (key === 'redpacket') { if (typeof roleSendRedPacket === 'function') roleSendRedPacket(roleId); return; }
     if (key === 'recall') { if (typeof roleRecallMessage === 'function') roleRecallMessage(roleId); return; }
-    if (key === 'bili') { if (window.dnTryPushAnyVideo) window.dnTryPushAnyVideo(roleId, true); return; }
   } catch(e) {}
 };
 window.dnAppendRoleEmoji = function(roleId){
@@ -45600,138 +45448,6 @@ window.dnAskAnswer = function(msgIndex, agree){
     _renderedMsgCount = 0; renderChatMessages();
     showToast(agree ? ('已把「' + d.label + '」调到 ' + d.to + '%') : '已婉拒');
   } catch(e) {}
-};
-
-// ===== 推视频三类：角色二创 / 大众传讯 / 普通视频 =====
-window.dnFandomAliases = function(raw){
-  var out = [];
-  String(raw||'').split(/[/／,，、|]/).forEach(function(x){
-    x = String(x||'').trim(); if (x && out.indexOf(x) < 0) out.push(x);
-  });
-  return out;
-};
-window.dnFandomVideoKeywords = function(ro){
-  var name = (ro && (ro.truename || ro.name)) ? String(ro.truename || ro.name).trim() : '';
-  var fandomRaw = (ro && (ro.fandom || ro.sourceWork)) ? String(ro.fandom || ro.sourceWork).trim() : '';
-  var fAliases = window.dnFandomAliases(fandomRaw);
-  var parts = [];
-  function add(k){ k = String(k||'').trim(); if (k && parts.indexOf(k) < 0) parts.push(k); }
-  if (name) {
-    ['二创','手书','同人','剪辑','cut'].forEach(function(t){ add(name + ' ' + t); });
-    fAliases.slice(0,2).forEach(function(fa){ add(name + ' ' + fa); add(name + ' ' + fa + ' 二创'); });
-    add(name);
-  }
-  if (!parts.length && fAliases.length) parts.push(fAliases[0] + ' 二创');
-  return parts.slice(0,8);
-};
-window.dnPushFandomVideo = function(roleId, allowFallback){
-  return new Promise(function(resolve){
-    try {
-      var role = state.roles[roleId]; if (!role) { resolve(null); return; }
-      var chatId = 'private_' + roleId, chat = state.chats[chatId]; if (!chat) { resolve(null); return; }
-      var kws = window.dnFandomVideoKeywords(role);
-      var tries = (kws && kws.length) ? kws.slice(0, 6) : [], ti = 0;
-      function pushFandom(v, kw){
-        try {
-          var msg = { id:'msg_'+Date.now()+'_fv', from:roleId, fromRoleId:roleId, type:'bilibili', time:Date.now(),
-            bvid:v.bvid, aid:v.aid, title:v.title, author:v.author, duration:v.duration, cover:v.pic, link:v.link, keyword:kw,
-            fandomVideo:true, content:'[B站二创] '+v.title };
-          chat.messages.push(msg);
-          try { saveMsgToDB(chatId, msg); } catch(e) {}
-          chat.lastMessageTime = Date.now(); chat.lastMessagePreview = '[二创] ' + String(v.title||'').slice(0,20);
-          try { role.lastFandomVideoTime = Date.now(); saveData(); } catch(e) {}
-          if (state.currentChatId !== chatId) {
-            state.unread[chatId] = (state.unread[chatId]||0) + 1;
-            try { sendSystemNotify(role.name, '给你分享了一个二创视频：' + String(v.title||'').slice(0,18), chatId); } catch(e) {}
-          }
-          try { showNewMsgPopup(chatId, role.name, role.avatar, '给你分享了一个TA的二创', false); } catch(e) {}
-          if (state.currentChatId === chatId) renderChatMessages();
-          resolve({ ok:true, keyword:kw });
-        } catch(e) { resolve(null); }
-      }
-      function fallbackRandom(){
-        if (!allowFallback) { resolve(null); return; }
-        var kws0 = (window.dnBiliKeywords(roleId)||[]).slice(0,5), ii = 0;
-        function nx0(){
-          if (ii >= kws0.length) { resolve(null); return; }
-          var k0 = kws0[ii++];
-          window.dnBiliSearch(k0).then(function(v){ if (v) pushFandom(v, k0); else nx0(); }).catch(nx0);
-        }
-        nx0();
-      }
-      function nextKw(){
-        if (ti >= tries.length) { fallbackRandom(); return; }
-        var kw = tries[ti++];
-        window.dnBiliSearch(kw).then(function(v){ if (v) pushFandom(v, kw); else nextKw(); }).catch(nextKw);
-      }
-      if (!tries.length) fallbackRandom(); else nextKw();
-    } catch(e) { resolve(null); }
-  });
-};
-window.dnMassMsgVideoKeywords = function(){
-  var base = ['大众传讯','无限时传讯','梦角传讯','传讯','传讯 塔罗','传讯 占卜','大众传讯 解读',
-    'cx','cx 传讯','梦占','梦占 传讯','梦角','梦角 传讯','mj','mj 传讯','mjg','mjg 传讯'];
-  var out = base.slice();
-  for (var i=out.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=out[i]; out[i]=out[j]; out[j]=t; }
-  return out;
-};
-window.dnPushMassMsgVideo = function(roleId, allowFallback){
-  return new Promise(function(resolve){
-    try {
-      var role = state.roles[roleId]; if (!role) { resolve(null); return; }
-      var chatId = 'private_' + roleId, chat = state.chats[chatId]; if (!chat) { resolve(null); return; }
-      var kws = window.dnMassMsgVideoKeywords();
-      var tries = kws.slice(0,6), ti = 0;
-      function pushMass(v, kw){
-        try {
-          var msg = { id:'msg_'+Date.now()+'_mv', from:roleId, fromRoleId:roleId, type:'bilibili', time:Date.now(),
-            bvid:v.bvid, aid:v.aid, title:v.title, author:v.author, duration:v.duration, cover:v.pic, link:v.link, keyword:kw,
-            massMsgVideo:true, content:'[大众传讯] '+v.title };
-          chat.messages.push(msg);
-          try { saveMsgToDB(chatId, msg); } catch(e) {}
-          chat.lastMessageTime = Date.now(); chat.lastMessagePreview = '[传讯] ' + String(v.title||'').slice(0,20);
-          try { saveData(); } catch(e) {}
-          if (state.currentChatId !== chatId) {
-            state.unread[chatId] = (state.unread[chatId]||0) + 1;
-            try { sendSystemNotify(role.name, '给你转了一条大众传讯：' + String(v.title||'').slice(0,18), chatId); } catch(e) {}
-          }
-          try { showNewMsgPopup(chatId, role.name, role.avatar, '给你转了一条大众传讯', false); } catch(e) {}
-          if (state.currentChatId === chatId) renderChatMessages();
-          resolve({ ok:true, keyword:kw });
-        } catch(e) { resolve(null); }
-      }
-      function fallbackNormal(){
-        if (!allowFallback) { resolve(null); return; }
-        if (window.dnTryPushBiliVideo) window.dnTryPushBiliVideo(roleId).then(function(r){ resolve(r||null); }).catch(function(){ resolve(null); });
-        else resolve(null);
-      }
-      function nextKw(){
-        if (ti >= tries.length) { fallbackNormal(); return; }
-        var kw = tries[ti++];
-        window.dnBiliSearch(kw).then(function(v){ if (v) pushMass(v, kw); else nextKw(); }).catch(nextKw);
-      }
-      nextKw();
-    } catch(e) { resolve(null); }
-  });
-};
-window.__dnVideoKind = function(roleId){
-  try {
-    var ro = state.roles[roleId];
-    var canFandom = !!(ro && (ro.truename || ro.fandom || ro.sourceWork));
-    if (canFandom) {
-      var r = Math.random();
-      if (r < 1/3) return 'fandom';
-      if (r < 2/3) return 'mass';
-      return 'normal';
-    }
-    return Math.random() < 0.5 ? 'mass' : 'normal';
-  } catch(e) { return 'normal'; }
-};
-window.dnTryPushAnyVideo = function(roleId, allowFallback){
-  var kind = window.__dnVideoKind(roleId);
-  if (kind === 'fandom' && window.dnPushFandomVideo) return window.dnPushFandomVideo(roleId, allowFallback);
-  if (kind === 'mass' && window.dnPushMassMsgVideo) return window.dnPushMassMsgVideo(roleId, allowFallback);
-  return window.dnTryPushBiliVideo ? window.dnTryPushBiliVideo(roleId) : Promise.resolve(null);
 };
 
 // 后台定时器（主动推送 & 来信）
@@ -47650,38 +47366,9 @@ async function pushRoleMessage(roleId) {
   let isMusicPush = false;
   let musicMsgContent = null;
 
-  // 位置卡：独立概率，命中且产出成功则与推歌互斥（现实/虚构各50%，无数据自动跳过）
-  if (window.lsTryRoleLocation && Math.random() < (window.lsChance ? window.lsChance() : 0.10)) {
-    var _lsMsg = await window.lsTryRoleLocation(roleId);
-    if (_lsMsg) return;
-  }
-  // 回复动作概率：先抽一次，撤回单独走（其余动作在正常内容之后补一条）
+  // 回复动作：只抽一次，位置/表情包等全部走同一张概率表（不再另设独立位置或推歌概率）
   var _evtActPush = null;
   try { _evtActPush = (window.dnEvtRoll ? dnEvtRoll(roleId) : null); } catch(e) {}
-  if (_evtActPush === 'recall') {
-    try { if (typeof roleRecallMessage === 'function') { roleRecallMessage(roleId); return; } } catch(e) {}
-  }
-  // 可配置概率推送歌曲（从听歌房随机选一首）
-  if (Math.random() < (state._songPushChance !== undefined ? state._songPushChance : 0.05)) {
-    try {
-      var _pushTracks = await MusicDB.getAllTracks();
-      if (_pushTracks && _pushTracks.length > 0) {
-        var _pick = _pushTracks[Math.floor(Math.random() * _pushTracks.length)];
-        musicMsgContent = JSON.stringify({
-          name: _pick.name || '未知歌曲',
-          artist: _pick.artist || '未知歌手',
-          albumCover: _pick.albumCover || '',
-          trackId: _pick.id || '',
-          neteaseId: _pick.neteaseId || ''
-        });
-        isMusicPush = true;
-        console.log('[PushDebug] 触发推歌: ' + _pick.name);
-      }
-    } catch(e) {
-      console.warn('[PushDebug] 获取歌曲列表失败:', e);
-    }
-  }
-
   // v13.0: 先取预生成内容（与后台弹窗同一句），并取消该条闹钟防重复
   var _v13Pre = null;
   try { if (typeof window.v13GetPrePushContent === 'function') _v13Pre = window.v13GetPrePushContent(roleId, Date.now()); } catch(e) {}
@@ -47820,8 +47507,8 @@ async function pushRoleMessage(roleId) {
     }
   }
 
-  // 抽中的回复动作（表情包/拍一拍/涂鸦/位置/打电话/红包/推视频）在正常内容之后补一条
-  try { if (_evtActPush && _evtActPush !== 'recall') dnRunEvtAction(roleId, _evtActPush); } catch(e) {}
+  // 抽中的回复动作（表情包/拍一拍/涂鸦/位置/推歌/打电话/红包/撤回）在正常内容之后执行；撤回就是撤回刚发的这条
+  try { if (_evtActPush) dnRunEvtAction(roleId, _evtActPush); } catch(e) {}
   // 角色申请调概率
   try { if (window.dnMaybeAskPct) dnMaybeAskPct(roleId); } catch(e) {}
 }
@@ -49288,10 +48975,7 @@ function openFreqSettings() {
   document.getElementById('audio-min-chance').value = Math.round((state._audioMinChance || 0.10) * 100);
   var _echoEl0 = document.getElementById('dn-echo-pct'); if(_echoEl0) _echoEl0.value = Math.round((state._dnEchoPct === undefined ? 0.50 : state._dnEchoPct) * 100);
   
-  // 加载推歌概率和朋友圈互动概率
   try { dnEvtFill(); } catch(e) {}
-  document.getElementById('song-push-chance').value = Math.round((state._songPushChance !== undefined ? state._songPushChance : 0.05) * 100);
-  var _bpc0 = document.getElementById('bili-push-chance'); if(_bpc0) _bpc0.value = Math.round((state._biliPushChance !== undefined ? state._biliPushChance : 0.02) * 100);
   document.getElementById('moment-interact-chance').value = Math.round((state._momentInteractChance !== undefined ? state._momentInteractChance : 0.80) * 100);
   
   openModal('freq-modal');
@@ -49427,10 +49111,8 @@ function saveFreqSettings() {
   var _echoEl1 = document.getElementById('dn-echo-pct');
   if(_echoEl1){ var _ev = parseInt(_echoEl1.value, 10); if(isNaN(_ev)) _ev = 50; state._dnEchoPct = Math.max(0, Math.min(100, _ev)) / 100; }
   
-  // 保存推歌概率和朋友圈互动概率
-  state._songPushChance = (parseInt(document.getElementById('song-push-chance').value) || 5) / 100;
+  // 仅保存朋友圈互动概率（其余动作概率走角色那张表）
     var _askEl = document.getElementById('dn-ask-pct'); if(_askEl){ var _av = parseInt(_askEl.value, 10); if(isNaN(_av)) _av = 20; state._dnAskPct = Math.max(0, Math.min(100, _av)) / 100; }
-  var _bpc1 = document.getElementById('bili-push-chance'); if(_bpc1){ var _bv = parseInt(_bpc1.value, 10); if(isNaN(_bv)) _bv = 2; state._biliPushChance = Math.max(0, Math.min(100, _bv)) / 100; }
   state._momentInteractChance = (parseInt(document.getElementById('moment-interact-chance').value) || 80) / 100;
   
   // 确保最小值不大于最大值
@@ -64808,49 +64490,6 @@ function checkExpiredRedPackets() {
 }
 
 // ==========================================
-// 整合到主动消息逻辑
-// ==========================================
-const originalPushRoleMessage = pushRoleMessage;
-pushRoleMessage = function(roleId) {
-  const role = state.roles[roleId];
-  console.log('[PushDebug] WRAPPER pushRoleMessage for ' + role?.name);
-  const rand = Math.random();
-  
-  // 5%概率主动打电话
-  if (rand < 0.05) {
-    roleCallIn(roleId);
-    return;
-  }
-  
-  // 5%概率主动发红包
-  if (rand < 0.10) {
-    roleSendRedPacket(roleId);
-    return;
-  }
-  
-  // 5%概率发涂鸦
-  if (rand < 0.15) {
-    sendRoleDraw(roleId);
-    return;
-  }
-
-  // 5%概率主动拍一拍
-  if (rand < 0.20) {
-    triggerRolePat(roleId);
-    return;
-  }
-
-  // 4%概率主动撤回消息
-  if (rand < 0.24) {
-    roleRecallMessage(roleId);
-    return;
-  }
-  
-  // 剩下76%正常发文字
-  originalPushRoleMessage(roleId);
-};
-
-// ==========================================
 // 夜间模式
 // ==========================================
 
@@ -66915,6 +66554,13 @@ ${role.persona ? '角色人设：' + role.persona : ''}
     userPrompt = `这是"${role.name}"寄来的信：「${letterContent}」${contextRef}\n\n请解读这封信背后的情感和没说出口的话：`;
   }
   
+// 注入世界书设定
+  if (typeof window.getWorldbookPrompt === 'function') {
+    try {
+      const _wbScene = window.getWorldbookPrompt(role.id, letterContent || '');
+      if (_wbScene) systemPrompt += _wbScene;
+    } catch(e) {}
+  }
 // 注入用户自定义回复逻辑（仅角色视角/第一人称）
   if (typeof injectReplyLogic === 'function' && isFirstPerson) {
     const _customLogic = injectReplyLogic('letterInterpret');
@@ -70128,10 +69774,6 @@ ${overallAnalysis}${cardsInfo}
       }
     }
     
-    // 注入全局预设
-    if (typeof getEnabledPresetsPrompt === 'function' && isFirstPerson) {
-      systemPrompt += getEnabledPresetsPrompt() + '\n';
-    }
     
     // 调用API（带重试：空结果最多重试2次，段落不足重试1次）
     const _callTarotApi = async function(sysP, usrM) {
@@ -77171,7 +76813,7 @@ window.confirmLibraryBatchDelete = confirmLibraryBatchDelete;
       var tEl=$('mp-list-title');
       if(tEl)tEl.textContent=(kw?'搜索结果':'本地音乐')+' · '+tracks.length+'首';
       if(tracks.length===0){
-        box.innerHTML='<div class="mp-track-empty">还没有歌曲<br>点右上角「管理」导入或在线搜索添加</div>';
+        box.innerHTML='<div class="mp-track-empty">还没有歌曲<br>点右上角「管理」导入本地音频或加直链</div>';
         return;
       }
       var curId=musicPlayerState.currentTrackData?musicPlayerState.currentTrackData.id:null;
@@ -81821,6 +81463,259 @@ function togglePoolSelect(el) {
   el.classList.toggle('selected');
   var check = el.querySelector('.cq-pool-check');
   if (check) check.textContent = el.classList.contains('selected') ? '&#9745;' : '&#9744;';
+}
+
+window._dnDecodeEntities = function(t){
+  return String(t==null?'':t)
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+    .replace(/&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+};
+window._dnParseQuestionsV2 = function(raw){
+  var t=String(raw==null?'':raw).replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  // 1) 题号候选：N. / N．，点后非数字且紧跟中文或引号（避开"1.5"小数、"首选1、次选2"等噪声）
+  var cands=[];
+  var reNum=/(\d{1,3})\s*[\.\uFF0E](?!\d)\s*(?=[\u4e00-\u9fff"\u201c])/g, mm;
+  while((mm=reNum.exec(t))){ cands.push({n:parseInt(mm[1],10), s:mm.index, e:mm.index+mm[0].length}); }
+  // 2) 取位置递增、值严格 +1 的最长连续链（正文噪声插不进连续链）
+  var best=[];
+  for(var i=0;i<cands.length;i++){
+    var chain=[cands[i]];
+    for(var j=i+1;j<cands.length;j++){
+      if(cands[j].n===chain[chain.length-1].n+1 && cands[j].s>chain[chain.length-1].s) chain.push(cands[j]);
+    }
+    if(chain.length>best.length) best=chain;
+  }
+  function optAnchors(seg, base){
+    var aa=[], reOpt=/(?:^|[\s\u3000\u00b7\u2022])\s*([A-Za-z])\s*[\.\u3001\uFF0E)\uFF1A:]\s*(?![A-Za-z])/g, mo;
+    while((mo=reOpt.exec(seg))){
+      // s=选项标记起始(含前导空格/中点，标题截到这里即干净); e=选项正文起始(分隔符之后)
+      var lm=mo[0].match(/[A-Za-z]/), bodyOff=lm?lm.index:0;
+      var sepM=mo[0].slice(bodyOff).match(/[\.\u3001\uFF0E)\uFF1A:]/);
+      var sepOff=sepM?sepM.index:0;
+      aa.push({L:mo[1].toUpperCase(), s:base+mo.index, e:base+mo.index+bodyOff+sepOff+1});
+    }
+    var groups=[], cur=[], expect='A';
+    for(var k=0;k<aa.length;k++){
+      var a=aa[k];
+      if(a.L===expect){ cur.push(a); expect=String.fromCharCode(expect.charCodeAt(0)+1); }
+      else if(a.L==='A'){ if(cur.length>=2) groups.push(cur); cur=[a]; expect='B'; }
+      else { if(cur.length>=2) groups.push(cur); cur=[]; expect='A'; }
+    }
+    if(cur.length>=2) groups.push(cur);
+    return groups.length?groups[0]:null;
+  }
+  // 3) 题块
+  var blocks=[];
+  if(best.length && best[0].n>1) blocks.push({num:null, s:0, e:best[0].s});
+  for(var b=0;b<best.length;b++){
+    blocks.push({num:best[b].n, s:best[b].s, e:(b+1<best.length?best[b+1].s:t.length), ne:best[b].e});
+  }
+  function cleanBody(x){
+    x=x.split('\n')[0];
+    x=x.split(/[\-\u2014=]{4,}/)[0];
+    // 截断卷标题/收尾串（黏在上一题末选项时）
+    var cut=x.search(/\s*(?:第[一二三四五六七八九十\d]{1,3}[卷部分章节]|新增[\s\u3000\u00b7\u2022]*第[一二三四五六七八九十\d]{1,3}卷|问卷结束|感谢填写|感谢参与|签名[:\uFF1A]?)/);
+    if(cut>=0) x=x.slice(0,cut);
+    return x.replace(/^[\s\u3000\u00b7\u2022]+|[\s\u3000\u00b7\u2022]+$/g,'').replace(/\s+/g,' ');
+  }
+  var out=[];
+  blocks.forEach(function(bl){
+    var seg=t.slice(bl.s, bl.e);
+    var ag=optAnchors(seg, bl.s);
+    if(!ag) return;
+    var title;
+    if(bl.num===null){
+      title=seg.slice(0, ag[0].s-bl.s).replace(/^[\s\u3000\u00b7\u2022]+|[\s\u3000\u00b7\u2022]+$/g,'');
+    }else{
+      title=t.slice(bl.ne, ag[0].s).replace(/[\u3000\u00b7\u2022]+\s*$/,'').replace(/^[\s\u3000]+|[\s\u3000]+$/g,'').replace(/\s+/g,' ');
+    }
+    title=_dnDecodeEntities(title).trim();
+    if(!title || title.length<2) return;
+    var opts=[];
+    for(var oi=0; oi<ag.length; oi++){
+      var oend=oi+1<ag.length?ag[oi+1].s:bl.e;
+      var body=cleanBody(t.slice(ag[oi].e, oend));
+      if(body) opts.push(body);
+    }
+    if(opts.length<2 || opts.length>8) return;
+    var multi=/多选|多选[题]|可多选|选[两三四五六七八2-8]个|多选/.test(title);
+    out.push({type:multi?'multiple':'single', title:title.slice(0,80), options:opts.map(function(o){return o.slice(0,60);})});
+  });
+  return out;
+};
+// 保留旧解析器兜底（PDF 等其它路径若有引用）
+window._dnParseQuestions = window._dnParseQuestionsV2;
+
+// code196: 直接复用静态 #cq-import-file（由按钮 .click() 在用户手势链里触发），
+// 不再自建游离 input 再 .click()（旧写法手势链断裂，浏览器/部分 WebView 首次拦截、且静态 input
+// 的 value 从不清空导致第二次选同名文件 onchange 不触发）。读完即清空 value，可连续导入。
+function handleQuestionnaireImport(el){
+  try{
+    var input = el && el.files ? el : document.getElementById('cq-import-file');
+    if(!input) return;
+    var file = input.files && input.files[0];
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var buf=reader.result;
+      var done=function(text){
+        var qs=_dnParseQuestionsV2(text);
+        if(!qs.length){ showToast('未识别到有效选择题（每题至少2个选项）'); return; }
+        var total=qs.length, idx=0, BATCH=12;
+        var importRow=document.getElementById('cq-import-row');
+        var prog=document.createElement('div');
+        prog.style.cssText='font-size:12px;color:#2563eb;margin:4px 0 8px;';
+        prog.textContent='导入中 0/'+total+' …';
+        if(importRow && importRow.parentNode) importRow.parentNode.insertBefore(prog, importRow.nextSibling);
+        var step=function(){
+          var slice=qs.slice(idx, idx+BATCH);
+          slice.forEach(function(q){
+            _cqQuestions.push({id:'qn_imp_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), type:'single', title:q.title, options:q.options.slice()});
+          });
+          idx+=slice.length;
+          prog.textContent='导入中 '+idx+'/'+total+' …';
+          renderCQQuestions();
+          if(idx<total){ setTimeout(step, 30); }
+          else {
+            showToast('已导入 '+total+' 道选择题（无效行已过滤），请核对后发送');
+            setTimeout(function(){ if(prog.parentNode) prog.parentNode.removeChild(prog); }, 1500);
+          }
+        };
+        step();
+      };
+      var fail=function(m){ showToast('文件解析失败：'+m); };
+      // code194: 按文件头魔数分派而非扩展名（很多问卷是 docx/pdf 被改名成 .txt）
+      try{
+        var u=_dnU8(buf);
+        var isZip=u.length>=2&&u[0]===0x50&&u[1]===0x4B;
+        var isPdf=u.length>=4&&u[0]===0x25&&u[1]===0x50&&u[2]===0x44&&u[3]===0x46;
+        if(isZip) _dnReadDocx(buf).then(done).catch(function(e){ fail('Word '+e.message); });
+        else if(isPdf) _dnReadPdfText(buf).then(done).catch(function(e){ fail('PDF '+e.message); });
+        else { try{ done(new TextDecoder('utf-8').decode(new Uint8Array(buf))); }catch(e){ fail(e.message); } }
+      }catch(e){ fail(e.message); }
+    };
+    reader.onloadend=function(){ try{ input.value=''; }catch(_){} }; // 清空已选文件，允许紧接着再导第二个
+    reader.readAsArrayBuffer(file);
+  }catch(e){ try{ showToast('导入失败'); }catch(e2){} }
+}
+function _dnU8(buf){ return buf instanceof Uint8Array ? buf : new Uint8Array(buf); }
+function _dnInflate(u8){
+  if(typeof DecompressionStream==='function'){
+    var bs=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(bs).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+  }
+  return Promise.reject(new Error('no-inflate'));
+}
+function _dnReadZipCentral(buf){
+  // code195: 用中央目录定位条目。本地头在 data descriptor(flag bit3,如0x0808)时 csize/usize 恒为0，
+  // 旧版按本地头顺序跳条目会立刻错位、漏读 word/document.xml。中央目录里 csize/offset 始终准确。
+  var u8=_dnU8(buf), dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength), out=[];
+  if(u8.length<22||dv.getUint32(0,true)!==0x04034b50) return out;
+  var eocd=-1;
+  for(var i=u8.length-22;i>=0 && i>=u8.length-65557;i--){
+    if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
+  }
+  var cdOff=-1, cdCount=0;
+  if(eocd>=0){ cdOff=dv.getUint32(eocd+16,true); cdCount=dv.getUint16(eocd+10,true); }
+  if(cdOff>=0 && cdOff+46<=u8.length && dv.getUint32(cdOff,true)===0x02014b50){
+    var p=cdOff;
+    for(var n=0;n<cdCount && p+46<=u8.length;n++){
+      if(dv.getUint32(p,true)!==0x02014b50) break;
+      var method=dv.getUint16(p+10,true), flag=dv.getUint16(p+8,true);
+      var csize=dv.getUint32(p+20,true), lho=dv.getUint32(p+42,true);
+      var nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true);
+      var nmBytes=u8.subarray(p+46,p+46+nlen);
+      var nm='';
+      try{ nm=new TextDecoder(flag&0x800?'utf-8':'gbk').decode(nmBytes); }catch(e){
+        for(var q=0;q<nlen;q++) nm+=String.fromCharCode(nmBytes[q]);
+      }
+      // 数据真正起点 = 本地头偏移 + 30 + 本地头文件名长 + 本地头扩展长
+      var dstart=-1;
+      if(lho+30<=u8.length && dv.getUint32(lho,true)===0x04034b50){
+        var ln=dv.getUint16(lho+26,true), lx=dv.getUint16(lho+28,true);
+        dstart=lho+30+ln+lx;
+      }
+      out.push({name:nm,method:method,csize:csize,start:dstart});
+      p+=46+nlen+elen+clen;
+    }
+  }
+  // 兜底：中央目录缺失时退回旧本地头顺序扫描（仅在无 data descriptor 时可靠）
+  if(!out.length){
+    var lp=0;
+    while(lp+30<=u8.length && dv.getUint32(lp,true)===0x04034b50){
+      var m2=dv.getUint16(lp+8,true), fl2=dv.getUint16(lp+6,true), cs2=dv.getUint32(lp+18,true);
+      var nl2=dv.getUint16(lp+26,true), xl2=dv.getUint16(lp+28,true);
+      var nm2=''; for(var z=0;z<nl2;z++) nm2+=String.fromCharCode(u8[lp+30+z]);
+      var st2=lp+30+nl2+xl2;
+      out.push({name:nm2,method:m2,csize:cs2,start:st2});
+      if(fl2&0x0008) break; // data descriptor 时本地头 csize=0，无法继续顺序定位
+      lp=st2+cs2;
+    }
+  }
+  return out;
+}
+function _dnReadDocx(buf){
+  return new Promise(function(resolve,reject){
+    var u8=_dnU8(buf);
+    var entries=_dnReadZipCentral(buf);
+    if(!entries.length) return reject(new Error('非docx(zip)'));
+    var main=entries.filter(function(e){return e.start>=0&&e.csize>=0;}).find(function(e){ return e.name==='word/document.xml'; });
+    if(!main) return reject(new Error('无document.xml（旧.doc请另存.docx）'));
+    var raw=u8.slice(main.start,main.start+main.csize);
+    (main.method===8?_dnInflate(raw):Promise.resolve(raw)).then(function(out){
+      var xml=new TextDecoder('utf-8').decode(out);
+      var lines=[];
+      xml.split('</w:p>').forEach(function(pp){
+        var t='', ts=pp.match(/<w:t[^>]*>[\s\S]*?<\/w:t>/g)||[];
+        ts.forEach(function(x){ t+=x.replace(/<[^>]+>/g,''); });
+        if(t.trim()) lines.push(t);
+      });
+      resolve(_dnDecodeEntities(lines.join('\n')));
+    }).catch(reject);
+  });
+}
+function _dnReadPdfText(buf){
+  return new Promise(function(resolve,reject){
+    var u8=_dnU8(buf);
+    var head=''; for(var i=0;i<Math.min(8,u8.length);i++) head+=String.fromCharCode(u8[i]);
+    if(head.indexOf('%PDF')!==0) return reject(new Error('非PDF'));
+    var streams=[];
+    for(var pos=0;pos<u8.length-8;){
+      if(u8[pos]===115&&u8[pos+1]===116&&u8[pos+2]===114&&u8[pos+3]===101&&u8[pos+4]===97&&u8[pos+5]===109){
+        var e=-1;
+        for(var j=pos+9;j+9<u8.length;j++){
+          if(u8[j]===101&&u8[j+1]===110&&u8[j+2]===100&&u8[j+3]===115&&u8[j+4]===116&&u8[j+5]===114&&u8[j+6]===101&&u8[j+7]===97&&u8[j+8]===109){e=j;break;}
+        }
+        if(e>0){ streams.push(u8.slice(pos+9,e)); pos=e+9; continue; }
+      }
+      pos++;
+    }
+    if(!streams.length) return reject(new Error('无文本流（扫描图片版不支持）'));
+    var dec=new TextDecoder('latin1');
+    var deEsc=function(s){ return s.replace(/\\([nrtbf()\\])/g,function(m,c){return {n:'\n',r:'\r',t:'\t',b:'',f:'',"(":"(",")":")","\\":"\\"}[c]||c;}); };
+    var decOne=function(raw){
+      return _dnInflate(raw).catch(function(){ return raw; }).then(function(data){
+        var body=dec.decode(data), txt='', re=/BT[\s\S]*?ET/g, m;
+        while((m=re.exec(body))){
+          var seg=m[0], line='', tm, tr=/((?:\([^()]*\))|(?:<[0-9A-Fa-f\s]*>))\s*Tj/g;
+          while((tm=tr.exec(seg))){ if(tm[1][0]==='(') line+=deEsc(tm[1].slice(1,-1)); }
+          var jm, jar=/\[([^\]]*)\]\s*TJ/g;
+          while((jm=jar.exec(seg))){
+            var im, ir=/\(([^()]*)\)/g;
+            while((im=ir.exec(jm[1]))) line+=deEsc(im[1]);
+          }
+          if(line.trim()) txt+=line+'\n';
+        }
+        return txt;
+      });
+    };
+    var i=0, all='';
+    var next=function(){
+      if(i>=streams.length){ resolve(all); return; }
+      decOne(streams[i++]).then(function(t){ all+=t+'\n'; next(); }).catch(next);
+    };
+    next();
+  });
 }
 
 function addQuestionnaireQuestion() {
@@ -91755,9 +91650,6 @@ window.gardenBloomDates = function () {
     </div>
 
     <div class="ls-sec">
-      <div class="ls-sec-t">位置卡概率</div>
-      <div class="ls-frow"><span style="font-size:12px;white-space:nowrap;">主动消息概率</span><input type="range" id="ls-chance-range" min="0" max="100" step="1" oninput="document.getElementById('ls-chance-val').textContent=this.value+'%'"><em id="ls-chance-val">10%</em></div>
-      <div class="ls-hint">角色每条主动消息变成位置卡的概率（现实/虚构各50%）。无锚点且该角色无虚构地点时自动跳过。也可在"回复频率设置"里调。</div>
       <button class="ls-btn ghost" type="button" style="margin-top:10px;color:#8b5cf6;" onclick="lsTestPush(this)">给上面选中的角色立即试发一条（测试）</button>
       <div class="ls-hint" style="margin-top:6px;">发给谁由上面"角色的虚构地点"里选中的角色决定，不用停留在聊天页。发完进该角色私聊即可看到。</div>
     </div>
@@ -91913,8 +91805,6 @@ window.gardenBloomDates = function () {
   window.openLocShareSettings=function(){
     var c=cfg();
     document.getElementById('ls-key-input').value=c.key||'';
-    document.getElementById('ls-chance-range').value=Math.round((c.chance||0.1)*100);
-    document.getElementById('ls-chance-val').textContent=Math.round((c.chance||0.1)*100)+'%';
     renderAnchors(); renderFicRoles(); renderFicList();
     var sel=document.getElementById('ls-fic-role'); if(sel) sel.onchange=renderFicList;
     openModal('ls-settings-modal');
@@ -91922,9 +91812,7 @@ window.gardenBloomDates = function () {
   window.lsSaveSettings=function(){
     var c=cfg();
     c.key=(document.getElementById('ls-key-input').value||'').trim();
-    c.chance=(parseInt(document.getElementById('ls-chance-range').value,10)||0)/100;
     saveCfg(c);
-    var fs=document.getElementById('ls-push-chance'); if(fs)fs.value=Math.round(c.chance*100);
     closeModal('ls-settings-modal');
   };
 
@@ -92080,22 +91968,6 @@ window.gardenBloomDates = function () {
       }).catch(function(){ if(btn){ btn.disabled=false; btn.textContent='给上面选中的角色立即试发一条（测试）'; } alert('生成失败，请检查网络或Key'); });
     }catch(e){ alert('测试出错：'+e.message); }
   };
-  var _of=window.openFreqSettings;
-  if(typeof _of==='function'){
-    window.openFreqSettings=function(){ var r=_of.apply(this,arguments); setTimeout(function(){ var f=document.getElementById('ls-push-chance'); if(f)f.value=Math.round(chanceOf()*100); },30); return r; };
-  }
-  var _sf=window.saveFreqSettings;
-  if(typeof _sf==='function'){
-    window.saveFreqSettings=function(){
-      var r=_sf.apply(this,arguments);
-      var f=document.getElementById('ls-push-chance');
-      if(f){ var c=cfg(); c.chance=(parseInt(f.value,10)||0)/100; saveCfg(c);
-        var rg=document.getElementById('ls-chance-range'); if(rg)rg.value=Math.round(c.chance*100);
-        var rv=document.getElementById('ls-chance-val'); if(rv)rv.textContent=Math.round(c.chance*100)+'%';
-      }
-      return r;
-    };
-  }
 })();
 </script>
 
@@ -94919,6 +94791,126 @@ function __inspireMigrate(d){ return d; }
   } else {
     _init();
   }
+})();
+</script>
+<script>
+/* ===== 从最初分享版恢复：情感表达 / 跨世界观 提示词函数（解读、朋友圈、日记、信件、塔罗生成 都在裸调，缺了就整条不生成） ===== */
+// 情感表达增强公共prompt（聊天/信件/日记/塔罗共用）
+// level: 'light'=聊天轻度引导, 'full'=日记/信件/塔罗角色视角完整引导
+function getEmotionalExpressionPrompt(level) {
+  if (level === 'light') {
+    return '\n【表达风格】语言自然有温度，长短句交替，避免机械感和书面腔。可以适当用省略号、破折号表现停顿和语气。\n';
+  }
+  return '\n【表达风格】\n- 长短句交错，不要每句都完整规整，允许半句、断句、自我打断\n- 适当使用省略号、破折号表现犹豫、停顿、转折和情绪起伏\n- 可以有语气词和口语化表达，像真人在说话而不是在写作文\n- 情绪要有起伏波动，不要从头到尾一个调子，但不要刻意煽情或堆砌华丽辞藻\n- 真诚自然，根据当下情境流露情感，而不是表演情感\n';
+}
+
+// 世界观认知开关公共prompt（聊天/信件/日记/朋友圈/塔罗共用）
+function getCrossWorldAwarenessPrompt() {
+  if (!state.replyLogic || !state.replyLogic.crossWorldAwareness) return '';
+  var _cwMode = state.replyLogic.crossWorldMode || 'text_only';
+  if (_cwMode === 'visit') {
+    return '\n【世界观认知 - 平行世界模式】\n你和用户身处不同的平行世界。你可以穿越到用户所在的世界，能够看到TA、出现在TA身边，但你们之间无法产生真实的物理接触（无法真正拥抱、触碰、牵手）。你们主要通过这部手机的文字聊天交流。你可以自然地提到"我在看着你""我就在旁边"这类感受，但不要安排真实的线下见面约会，也不要假装你们能真正触碰到彼此。这种"看得到却碰不到"的距离感可以自然流露，但不要每句话都刻意强调。\n';
+  }
+  return '\n【世界观认知 - 纯文字模式】\n你和用户身处不同世界，只能通过这部手机的文字聊天联系，无法见面、无法看到对方、无法触碰。你们是隔着屏幕的关系。你可以自然地意识到这种距离（比如提到"隔着屏幕""见不到"等），但不要每句话都刻意强调。绝对不要主动安排或承诺真实的线下见面。\n';
+}
+</script>
+<script>
+/* ===== 陪伴模式：开关/状态/爱心显隐（原分享版自带，只做开关，不涉及AI） ===== */
+function toggleCompanionMode() {
+  if (!state.companionMode) {
+    state.companionMode = { enabled: false, prevMode: 'wordcard' };
+  }
+  
+  const wasEnabled = state.companionMode.enabled;
+  
+  if (!wasEnabled) {
+    // 开启陪伴模式：保持字卡模式
+    state.companionMode.prevMode = state.chatMode || 'wordcard';
+    state.companionMode.enabled = true;
+state.chatMode = 'wordcard';
+    updateChatModeUI();
+    updateCompanionHeartUI();
+    showToast('💗 陪伴模式已开启');
+  } else {
+    // 关闭陪伴模式：恢复之前的模式
+    state.companionMode.enabled = false;
+    state.chatMode = state.companionMode.prevMode || 'wordcard';
+    updateChatModeUI();
+    updateCompanionHeartUI();
+    showToast('陪伴模式已关闭');
+  }
+  
+  saveData();
+}
+
+function getCurrentMode() {
+  return state.chatMode || 'wordcard';
+}
+
+function updateCompanionHeartUI() {
+  const heart = document.getElementById('companion-heart');
+  if (heart) {
+    heart.style.display = state.companionMode && state.companionMode.enabled ? 'inline' : 'none';
+  }
+}
+</script>
+<script>
+/* ===== AI回复逻辑面板：补上缺失的开关函数（原本 onclick 指向不存在的函数，点了没反应） ===== */
+(function(){
+  var SCENES=['chat','cardInterpret','diaryInterpret','momentInterpret','commentInterpret','letterInterpret','tarotInterpret'];
+  function RL(){
+    try{ if(typeof state!=='undefined' && state){ if(!state.replyLogic) state.replyLogic={}; return state.replyLogic; } }catch(e){}
+    return {};
+  }
+  function tip(m){ try{ if(typeof showToast==='function') showToast(m); }catch(e){} }
+  window.openReplyLogicModal=function(){
+    var m=document.getElementById('reply-logic-modal'); if(!m) return;
+    var rl=RL();
+    SCENES.forEach(function(k){ var t=document.getElementById('rl-input-'+k); if(t) t.value=rl[k]||''; });
+    var p=document.getElementById('rl-paren-toggle'); if(p) p.checked=!!rl.allowParenAction;
+    var cw=document.getElementById('rl-crossworld-toggle'); if(cw) cw.checked=!!rl.crossWorldAwareness;
+    var opts=document.getElementById('rl-crossworld-options'); if(opts) opts.style.display=rl.crossWorldAwareness?'block':'none';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="crossworld-mode"]'),function(r){ r.checked=(rl.crossWorldMode===r.value); });
+    window.switchReplyLogicTab('chat');
+    m.classList.add('active');
+    /* 开关联动 */
+    if(p && !p._bound){ p._bound=1; p.addEventListener('change',function(){
+      var o=document.getElementById('rl-crossworld-section'); if(o) o.style.opacity = p.checked?'1':'0.55';
+    }); }
+    if(cw && !cw._bound){ cw._bound=1; cw.addEventListener('change',function(){
+      var o=document.getElementById('rl-crossworld-options'); if(o) o.style.display=cw.checked?'block':'none';
+    }); }
+  };
+  window.closeReplyLogicModal=function(){
+    var m=document.getElementById('reply-logic-modal'); if(m) m.classList.remove('active');
+  };
+  window.switchReplyLogicTab=function(scene){
+    SCENES.forEach(function(k){
+      var b=document.querySelector('#rl-tabs [data-scene="'+k+'"]'); if(b) b.classList.toggle('active',k===scene);
+      var pn=document.getElementById('rl-panel-'+k); if(pn) pn.style.display=(k===scene)?'block':'none';
+    });
+  };
+  window.saveReplyLogic=function(){
+    var rl=RL();
+    SCENES.forEach(function(k){ var t=document.getElementById('rl-input-'+k); if(t) rl[k]=t.value||''; });
+    var p=document.getElementById('rl-paren-toggle'); if(p) rl.allowParenAction=!!p.checked;
+    var cw=document.getElementById('rl-crossworld-toggle'); if(cw) rl.crossWorldAwareness=!!cw.checked;
+    var rad=document.querySelector('input[name="crossworld-mode"]:checked'); rl.crossWorldMode=rad?rad.value:'';
+    try{ if(typeof saveData==='function') saveData(); }catch(e){}
+    window.closeReplyLogicModal();
+    tip('已保存，下一句就生效');
+  };
+  window.resetReplyLogic=function(){
+    SCENES.forEach(function(k){ var t=document.getElementById('rl-input-'+k); if(t) t.value=''; });
+    var p=document.getElementById('rl-paren-toggle'); if(p) p.checked=false;
+    var cw=document.getElementById('rl-crossworld-toggle'); if(cw) cw.checked=false;
+    var o=document.getElementById('rl-crossworld-options'); if(o) o.style.display='none';
+    tip('已清空，记得点保存');
+  };
+  window.resetToDefault=function(){ window.resetReplyLogic(); };
+  window.injectReplyLogic=function(scene){
+    try{ var rl=state.replyLogic||{}; var v=rl[scene]; return (v&&String(v).trim())?String(v).trim():''; }catch(e){ return ''; }
+  };
 })();
 </script>
 </body>
